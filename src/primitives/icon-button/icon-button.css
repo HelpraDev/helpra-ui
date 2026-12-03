@@ -1,0 +1,145 @@
+/* Canonical IconButton: mandatory accessible name, nearest-surface secondary/danger lift, shadowless ghost. */
+.helpra-icon-button {
+  align-items: center;
+  border: 0;
+  border-radius: var(--radius-control-sm);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  padding: 0;
+  transition: background-color var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.helpra-icon-button--sm {
+  border-radius: var(--radius-control-xs);
+  height: 28px;
+  width: 28px;
+}
+
+.helpra-icon-button--md {
+  border-radius: var(--radius-control-sm);
+  height: 32px;
+  width: 32px;
+}
+
+.helpra-icon-button__icon {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.helpra-icon-button--ghost {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+
+.helpra-icon-button--ghost:not(:disabled):hover:not(.is-pressed):not([aria-pressed="true"]) {
+  background-color: var(--selectable-row-hover-bg);
+  color: var(--ink);
+}
+
+.helpra-icon-button--ghost:is(.is-pressed, [aria-pressed="true"]):not(:disabled) {
+  background-color: var(--selectable-selected-bg);
+  border: 0;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.helpra-icon-button--ghost:focus-visible,
+.helpra-icon-button--ghost:is(.is-pressed, [aria-pressed="true"]):not(:disabled):focus-visible {
+  box-shadow: 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-icon-button--secondary {
+  background-color: var(--helpra-button-bg, var(--card-in));
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+}
+
+.helpra-icon-button--secondary:not(:disabled):hover:not(:active):not(.is-pressed):not([aria-pressed="true"]) {
+  background-color: var(
+    --helpra-button-hover-bg,
+    color-mix(in srgb, var(--logo-copper) 15%, var(--helpra-button-bg, var(--card-in)))
+  );
+}
+
+.helpra-icon-button--secondary:is(.is-pressed, [aria-pressed="true"]):not(:disabled) {
+  background-color: var(--selectable-selected-bg);
+  border: 0;
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+}
+
+.helpra-icon-button--secondary:focus-visible,
+.helpra-icon-button--secondary:is(.is-pressed, [aria-pressed="true"]):not(:disabled):focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-icon-button--danger {
+  background-color: var(--danger-button-bg);
+  box-shadow: var(--shadow-lift);
+  color: var(--danger-button-ink);
+}
+
+.helpra-icon-button--danger:not(:disabled):hover:not(:active):not(.is-pressed):not([aria-pressed="true"]) {
+  background-color: color-mix(in srgb, var(--danger-button-ink) 12%, var(--danger-button-bg));
+}
+
+.helpra-icon-button--danger:is(.is-pressed, [aria-pressed="true"]):not(:disabled) {
+  background-color: var(--selectable-selected-bg);
+  border: 0;
+  box-shadow: var(--shadow-lift);
+  color: var(--danger-button-ink);
+}
+
+.helpra-icon-button--danger:focus-visible,
+.helpra-icon-button--danger:is(.is-pressed, [aria-pressed="true"]):not(:disabled):focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-icon-button--ghost:disabled {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-icon-button--secondary:disabled,
+.helpra-icon-button--danger:disabled {
+  background-color: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .helpra-icon-button--secondary,
+  .helpra-icon-button--danger {
+    border: 1px solid ButtonText;
+  }
+
+  .helpra-icon-button:is(.helpra-icon-button--ghost, .helpra-icon-button--secondary, .helpra-icon-button--danger):is(.is-pressed, [aria-pressed="true"]):not(:disabled) {
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .helpra-icon-button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-icon-button {
+    transition: none;
+  }
+}

@@ -1,0 +1,175 @@
+/* Canonical Helpra DS Checkbox: native input, zero selection border, WCAG 1.4.11 >= 3:1 off-state border. */
+.helpra-checkbox {
+  align-items: flex-start;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 10px;
+  min-width: 0;
+  user-select: none;
+}
+
+.helpra-checkbox--standalone {
+  align-items: center;
+  gap: 0;
+}
+
+.helpra-checkbox.is-disabled {
+  cursor: not-allowed;
+}
+
+.helpra-checkbox__control {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  height: 18px;
+  justify-content: center;
+  margin-top: 1px;
+  position: relative;
+  width: 18px;
+}
+
+.helpra-checkbox--standalone .helpra-checkbox__control {
+  margin-top: 0;
+}
+
+.helpra-checkbox__input {
+  cursor: inherit;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+}
+
+.helpra-checkbox__box {
+  align-items: center;
+  background: var(--helpra-checkbox-bg, var(--switch-off-bg));
+  border: 1.5px solid var(--switch-off-border);
+  border-radius: var(--radius-detail);
+  box-shadow: none;
+  box-sizing: border-box;
+  color: var(--switch-knob-on);
+  display: inline-flex;
+  height: 18px;
+  justify-content: center;
+  pointer-events: none;
+  position: relative;
+  transition: background-color var(--motion-fast), border-color var(--motion-fast), box-shadow var(--motion-fast);
+  width: 18px;
+}
+
+.helpra-checkbox__check,
+.helpra-checkbox__minus {
+  opacity: 0;
+  position: absolute;
+  transform: scale(0.75);
+  transition: opacity var(--motion-fast), transform var(--motion-fast);
+}
+
+.helpra-checkbox__input:hover:not(:disabled):not(:checked):not(:indeterminate) + .helpra-checkbox__box {
+  border-color: var(--ink);
+}
+
+.helpra-checkbox__input:checked + .helpra-checkbox__box,
+.helpra-checkbox__input:indeterminate + .helpra-checkbox__box,
+.helpra-checkbox[data-indeterminate="true"] .helpra-checkbox__box {
+  background: var(--switch-on-bg);
+  border: 0;
+  color: var(--switch-knob-on);
+}
+
+.helpra-checkbox:not([data-indeterminate="true"]) .helpra-checkbox__input:checked:not(:indeterminate) + .helpra-checkbox__box .helpra-checkbox__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.helpra-checkbox[data-indeterminate="true"] .helpra-checkbox__box .helpra-checkbox__check,
+.helpra-checkbox__input:indeterminate + .helpra-checkbox__box .helpra-checkbox__check {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.helpra-checkbox[data-indeterminate="true"] .helpra-checkbox__box .helpra-checkbox__minus,
+.helpra-checkbox__input:indeterminate + .helpra-checkbox__box .helpra-checkbox__minus {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.helpra-checkbox__input:focus-visible + .helpra-checkbox__box {
+  box-shadow: 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-checkbox__input:disabled + .helpra-checkbox__box {
+  background: var(--disabled-bg);
+  border-color: var(--disabled-line);
+  color: var(--disabled-ink);
+}
+
+.helpra-checkbox__copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.helpra-checkbox__label {
+  color: var(--ink);
+  cursor: pointer;
+  font-size: var(--font-size-body);
+  font-weight: 560;
+  line-height: 1.38;
+}
+
+.helpra-checkbox.is-disabled .helpra-checkbox__label {
+  cursor: not-allowed;
+}
+
+.helpra-checkbox__description {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  line-height: 1.4;
+}
+
+.helpra-checkbox.is-disabled .helpra-checkbox__label,
+.helpra-checkbox.is-disabled .helpra-checkbox__description {
+  color: var(--disabled-ink);
+}
+
+@media (forced-colors: active) {
+  .helpra-checkbox__box {
+    background-color: Canvas;
+    border: 1.5px solid CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .helpra-checkbox__input:checked + .helpra-checkbox__box,
+  .helpra-checkbox__input:indeterminate + .helpra-checkbox__box,
+  .helpra-checkbox[data-indeterminate="true"] .helpra-checkbox__box {
+    background-color: Highlight;
+    border: 1.5px solid Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .helpra-checkbox__input:focus-visible + .helpra-checkbox__box {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .helpra-checkbox__input:disabled + .helpra-checkbox__box {
+    background-color: Canvas;
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-checkbox__box,
+  .helpra-checkbox__check,
+  .helpra-checkbox__minus {
+    transition: none;
+  }
+}

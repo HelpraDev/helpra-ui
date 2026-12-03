@@ -1,0 +1,37 @@
+.helpra-recent-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4);
+  margin: 0; padding: 0; list-style: none;
+}
+.helpra-recent-grid button, .helpra-project-list__details button {
+  border: 0; background: transparent; color: var(--ink); cursor: pointer; font: inherit; text-align: start;
+}
+.helpra-recent-grid button { display: grid; padding: 0; width: 100%; border-radius: var(--radius-card); overflow-wrap: anywhere; }
+.helpra-recent-grid button:focus-visible, .helpra-project-list__details button:focus-visible {
+  outline: 1px solid var(--focus-ring); outline-offset: 2px;
+}
+.helpra-recent-grid__preview {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+  border-radius: var(--radius-card); background: var(--card-in);
+}
+.helpra-recent-grid__preview > :is(img,svg) { width: 100%; height: 100%; object-fit: cover; }
+.helpra-recent-grid strong { margin-top: var(--space-3); font-size: var(--font-size-body-large); }
+.helpra-recent-grid button:hover strong { color: var(--text-copper); }
+.helpra-recent-grid small, .helpra-project-list small, .helpra-project-list__summary { color: var(--text-muted); font-size: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .helpra-recent-grid__preview { transition: transform var(--motion-base); }
+  .helpra-recent-grid button:hover .helpra-recent-grid__preview { transform: translateY(-2px); }
+}
+.helpra-project-list, .helpra-project-list ul { margin: 0; padding: 0; list-style: none; }
+.helpra-project-list > li + li { border-top: 1px solid var(--line); }
+.helpra-project-list > li[data-open="true"] { --helpra-button-bg: var(--card-bg); --helpra-select-bg: var(--card-bg); border-radius: var(--radius-card); background: var(--card-in); }
+.helpra-project-list > li > button { min-height: 44px; overflow-wrap: anywhere; }
+.helpra-project-list__icon { display: inline-flex; border-radius: var(--radius-detail); padding: 7px; background: var(--window); }
+.helpra-project-list__details { padding: 0 12px 10px; }
+.helpra-project-list__summary { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding-block: 8px; }
+.helpra-project-list__summary a { color: var(--client-ink); }
+.helpra-project-list__details li { border-top: 1px solid var(--line); }
+.helpra-project-list__details button { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 40px; width: 100%; }
+.helpra-project-list__details button > svg:last-child { margin-inline-start: auto; }
+.helpra-project-list__details button:hover { color: var(--text-copper); }
+@media (max-width: 720px) { .helpra-recent-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 360px) { .helpra-recent-grid { grid-template-columns: minmax(0,1fr); } }

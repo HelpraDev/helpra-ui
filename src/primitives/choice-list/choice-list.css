@@ -1,0 +1,229 @@
+/* ChoiceList (hairline | cards) & SettingRow: zero selection borders, nearest-surface card lift. */
+:where(:root, [data-theme="light"], [data-theme="dark"]) {
+  --helpra-choice-card-bg: var(--card-bg);
+}
+
+.helpra-choice-list {
+  display: grid;
+  min-width: 0;
+}
+
+.helpra-choice-list--hairline {
+  gap: 0;
+}
+
+.helpra-choice-list--cards {
+  gap: var(--gap-row);
+}
+
+.helpra-choice-list__row {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: var(--space-4);
+  justify-content: space-between;
+  min-width: 0;
+  padding: 16px 0;
+  text-align: left;
+  width: 100%;
+}
+
+.helpra-choice-list__row.helpra-choice-list__multi-item {
+  cursor: default;
+}
+
+.helpra-choice-list--hairline > .helpra-choice-list__row + .helpra-choice-list__row {
+  border-top: 1px solid var(--hairline);
+}
+
+.helpra-choice-list__row:focus-visible {
+  border-radius: var(--radius-control-xs);
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-choice-list__row.is-disabled,
+.helpra-choice-list__row:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.helpra-choice-list__card {
+  align-items: center;
+  background-color: var(--helpra-choice-card-bg, var(--card-bg));
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  gap: var(--space-4);
+  justify-content: space-between;
+  min-width: 0;
+  padding: 14px 16px;
+  text-align: left;
+  width: 100%;
+}
+
+.helpra-choice-list__card.helpra-choice-list__multi-item {
+  cursor: default;
+}
+
+.helpra-choice-list__card:not(:disabled):not(.is-disabled):not(.is-selected):not([aria-checked="true"]):hover {
+  background-color: color-mix(in srgb, var(--logo-copper) 22%, var(--helpra-choice-card-bg, var(--card-bg)));
+}
+
+.helpra-choice-list__card:is(.is-selected, [aria-checked="true"], [data-selected="true"]) {
+  background-color: var(--selectable-selected-bg);
+  border: 0;
+  box-shadow: var(--shadow-lift);
+}
+
+.helpra-choice-list__card:focus-visible,
+.helpra-choice-list__card:is(.is-selected, [aria-checked="true"], [data-selected="true"]):focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--selectable-focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-choice-list__card.is-disabled,
+.helpra-choice-list__card:disabled {
+  background-color: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-choice-list__copy {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+}
+
+.helpra-choice-list__label-hit {
+  cursor: pointer;
+}
+
+.helpra-choice-list__row.is-disabled .helpra-choice-list__label-hit,
+.helpra-choice-list__card.is-disabled .helpra-choice-list__label-hit {
+  cursor: not-allowed;
+}
+
+.helpra-choice-list__title {
+  color: var(--ink);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: var(--line-height-body);
+}
+
+.helpra-choice-list__description {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  font-weight: 450;
+  line-height: var(--line-height-body);
+}
+
+.helpra-choice-list__card:not(:disabled):not(.is-disabled):hover .helpra-choice-list__description {
+  color: color-mix(in srgb, var(--ink) 80%, var(--text-muted));
+}
+
+.helpra-choice-list__row[aria-checked="true"] .helpra-radio-dot,
+.helpra-choice-list__card[aria-checked="true"] .helpra-radio-dot {
+  background-color: var(--selectable-indicator-accent);
+  border-color: var(--selectable-indicator-accent);
+}
+
+/* SettingRow: unboxed row with trailing control and optional bottom hairline */
+.helpra-setting-row {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--ink);
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  min-width: 0;
+  padding-block: 16px;
+}
+
+.helpra-setting-row--divider {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.helpra-setting-row__copy {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+}
+
+.helpra-setting-row__title {
+  color: var(--ink);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: var(--line-height-body);
+}
+
+.helpra-setting-row__description {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-body);
+}
+
+.helpra-setting-row__control {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+@media (forced-colors: active) {
+  .helpra-choice-list__card {
+    border: 1px solid CanvasText;
+  }
+
+  .helpra-choice-list__card:is(.is-selected, [aria-checked="true"], [data-selected="true"]) {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .helpra-choice-list__card:is(.is-selected, [aria-checked="true"], [data-selected="true"]) .helpra-choice-list__title,
+  .helpra-choice-list__card:is(.is-selected, [aria-checked="true"], [data-selected="true"]) .helpra-choice-list__description {
+    color: HighlightText;
+  }
+
+  .helpra-choice-list__row[aria-checked="true"] .helpra-radio-dot {
+    background-color: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .helpra-choice-list__card[aria-checked="true"] .helpra-radio-dot {
+    background-color: HighlightText;
+    border-color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .helpra-choice-list__row:focus-visible,
+  .helpra-choice-list__card:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-choice-list__card {
+    transition: none;
+  }
+}

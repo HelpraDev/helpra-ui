@@ -1,0 +1,111 @@
+/* Calm pill Badge: radius-pill, zero border, zero shadow, zero uppercase. */
+.helpra-badge {
+  align-items: center;
+  background: var(--badge-neutral-bg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+  box-sizing: border-box;
+  color: var(--badge-neutral-ink);
+  display: inline-flex;
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  gap: 5px;
+  height: 22px;
+  justify-content: center;
+  letter-spacing: normal;
+  line-height: 1;
+  padding: 0 8px;
+  text-transform: none;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.helpra-badge[data-size="sm"],
+.helpra-badge.helpra-badge--sm {
+  font-size: 11.5px;
+  height: 22px;
+  padding: 0 8px;
+}
+
+.helpra-badge[data-size="md"],
+.helpra-badge.helpra-badge--md {
+  font-size: 12.5px;
+  height: 24px;
+  padding: 0 10px;
+}
+
+.helpra-badge[data-tone="neutral"],
+.helpra-badge.helpra-badge--neutral {
+  background: var(--badge-neutral-bg);
+  color: var(--badge-neutral-ink);
+}
+
+.helpra-badge[data-tone="accent"],
+.helpra-badge.helpra-badge--accent {
+  background: var(--badge-accent-bg);
+  color: var(--badge-accent-ink);
+}
+
+.helpra-badge[data-tone="info"],
+.helpra-badge.helpra-badge--info {
+  background: var(--badge-info-bg);
+  color: var(--badge-info-ink);
+}
+
+.helpra-badge[data-tone="success"],
+.helpra-badge.helpra-badge--success {
+  background: var(--badge-success-bg);
+  color: var(--badge-success-ink);
+}
+
+.helpra-badge[data-tone="warning"],
+.helpra-badge.helpra-badge--warning {
+  background: var(--badge-warning-bg);
+  color: var(--badge-warning-ink);
+}
+
+.helpra-badge[data-tone="danger"],
+.helpra-badge.helpra-badge--danger {
+  background: var(--badge-danger-bg);
+  color: var(--badge-danger-ink);
+}
+
+.helpra-badge__dot {
+  background: currentColor;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+  height: 6px;
+  width: 6px;
+}
+
+.helpra-badge__icon,
+.helpra-badge > svg {
+  align-items: center;
+  color: currentColor;
+  display: inline-flex;
+  flex: none;
+  height: 12px;
+  justify-content: center;
+  width: 12px;
+}
+
+@media (max-width: 760px) {
+  .helpra-badge,
+  .helpra-badge[data-size="sm"],
+  .helpra-badge.helpra-badge--sm,
+  .helpra-badge[data-size="md"],
+  .helpra-badge.helpra-badge--md {
+    font-size: 13px;
+  }
+}
+
+@media (forced-colors: active) {
+  .helpra-badge {
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,226 @@
+.helpra-setup {
+  box-sizing: border-box;
+  display: grid;
+  min-height: 100%;
+  padding: 16px;
+  place-items: center;
+}
+
+/* Legacy SetupWindowCard baseline (preserves 1:1 computed colors when `surface` prop is omitted). */
+.helpra-setup__window {
+  --helpra-attachment-bg: var(--composer-attachment-bg);
+  --helpra-attachment-control-bg: var(--panel-strong);
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-input-bg: var(--input);
+  --helpra-notice-bg: var(--card-bg);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  --helpra-table-card-bg: var(--composer-attachment-bg);
+  --helpra-table-card-control-bg: var(--panel-strong);
+  background: var(--panel-strong);
+  border-radius: var(--radius-window);
+  box-sizing: border-box;
+  display: grid;
+  font: 14px/1.5 var(--font-ui);
+  gap: 18px;
+  padding: 0 clamp(16px, 4%, 30px) 26px;
+  width: min(100%, 560px);
+}
+
+/* Explicit surface="panel-strong" (wins even when nested inside Card/Panel/Modal). */
+.helpra-setup__window--panel-strong,
+.helpra-card.helpra-setup__window.helpra-setup__window--panel-strong {
+  --helpra-attachment-bg: var(--composer-attachment-bg);
+  --helpra-attachment-control-bg: var(--panel-strong);
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-card-bg: var(--composer-attachment-bg);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-chip-bg: var(--composer-attachment-bg);
+  --helpra-choice-card-bg: var(--composer-attachment-bg);
+  --helpra-floating-control-bg: var(--panel-strong);
+  --helpra-floating-panel-bg: var(--panel);
+  --helpra-floating-panel-control-bg: var(--card-in);
+  --helpra-floating-strong-bg: var(--composer-attachment-bg);
+  --helpra-input-bg: var(--composer-attachment-bg);
+  --helpra-notice-bg: var(--panel);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  --helpra-table-card-bg: var(--composer-attachment-bg);
+  --helpra-table-card-control-bg: var(--panel-strong);
+  background: var(--panel-strong);
+}
+
+/* Explicit surface="panel" (wins even when nested inside Card/Panel/Modal). */
+.helpra-setup__window--panel,
+.helpra-card.helpra-setup__window.helpra-setup__window--panel {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-card-bg: var(--card-in);
+  --helpra-checkbox-bg: var(--card-bg);
+  --helpra-chip-bg: var(--panel-strong);
+  --helpra-choice-card-bg: var(--card-bg);
+  --helpra-floating-control-bg: var(--card-bg);
+  --helpra-floating-panel-bg: var(--panel-strong);
+  --helpra-floating-panel-control-bg: var(--composer-attachment-bg);
+  --helpra-floating-strong-bg: var(--card-in);
+  --helpra-input-bg: var(--input);
+  --helpra-notice-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-in);
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+  background: var(--panel);
+}
+
+.helpra-setup__bar {
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 48px;
+  position: relative;
+}
+
+.helpra-setup__bar--desktop {
+  padding-inline: 96px;
+}
+
+.helpra-setup__bar > .helpra-logo {
+  position: static;
+}
+
+.helpra-setup__lights {
+  display: flex;
+  gap: 6px;
+  inset-inline-start: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.helpra-setup__lights i {
+  background: var(--note-label-red-dot);
+  border-radius: 50%;
+  height: 10px;
+  width: 10px;
+}
+
+.helpra-setup__lights i:nth-child(2) {
+  background: var(--note-label-amber-dot);
+}
+
+.helpra-setup__lights i:nth-child(3) {
+  background: var(--note-label-green-dot);
+}
+
+.helpra-setup__desktop-controls {
+  align-items: center;
+  display: inline-flex;
+  gap: 2px;
+  inset-inline-end: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.helpra-setup__control {
+  align-items: center;
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  box-shadow: none;
+  color: var(--text-muted);
+  display: inline-flex;
+  flex: none;
+  height: 28px;
+  justify-content: center;
+  padding: 0;
+  width: 28px;
+}
+
+button.helpra-setup__control {
+  cursor: pointer;
+  transition: background-color var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+button.helpra-setup__control:not(:disabled):hover {
+  background-color: var(--selectable-row-hover-bg);
+  color: var(--ink);
+}
+
+button.helpra-setup__control:not(:disabled):active {
+  background-color: var(--selectable-selected-bg);
+  color: var(--ink);
+}
+
+button.helpra-setup__control:focus-visible {
+  box-shadow: 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-setup h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.helpra-setup header > div,
+.helpra-setup__note {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.helpra-setup__window > ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.helpra-setup__window > ul > li {
+  align-items: baseline;
+  display: flex;
+  gap: 8px;
+}
+
+.helpra-setup__window > ul > li > span {
+  color: var(--text-copper);
+}
+
+.helpra-setup footer {
+  border-top: 1px solid var(--line);
+  justify-content: flex-end;
+  padding-top: 12px;
+}
+
+@media (forced-colors: active) {
+  .helpra-setup__control {
+    color: ButtonText;
+  }
+
+  button.helpra-setup__control:not(:disabled):hover {
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  button.helpra-setup__control:not(:disabled):active {
+    background-color: ButtonText;
+    color: ButtonFace;
+    forced-color-adjust: none;
+  }
+
+  button.helpra-setup__control:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.helpra-setup__control {
+    transition: none;
+  }
+}

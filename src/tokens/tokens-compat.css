@@ -1,0 +1,19 @@
+/*
+ * @helpra/ui — Compatibility Aliases for incremental consumer migration.
+ * Import after @helpra/ui/tokens.css when migrating apps from legacy token names.
+ */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --window-bg: var(--window);
+  --card-inner-bg: var(--card-in);
+  --button-primary-bg: var(--works-primary-bg);
+  --button-primary-ink: var(--works-primary-ink);
+  --composer-bg: var(--panel-strong);
+  --chat-max-width: var(--works-chat-max-width);
+  --mascot-body: var(--mascot);
+  --feed-quiet-ink: var(--feed-quiet);
+  --inbox-client-avatar-bg: var(--workspace-chat-peer-avatar-bg);
+  --inbox-outgoing-bg: var(--bubble-out-bg);
+  --auth-input-bg: var(--theme-button-bg);
+}

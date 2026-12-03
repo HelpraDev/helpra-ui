@@ -1,0 +1,336 @@
+.helpra-card,
+.helpra-card--surface {
+  --helpra-attachment-bg: var(--card-in);
+  --helpra-attachment-control-bg: var(--card-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-input-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  --helpra-table-card-bg: var(--card-in);
+  --helpra-table-card-control-bg: var(--card-bg);
+  background: var(--card-bg);
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.helpra-card--nested,
+:where(.helpra-card:not(.helpra-card--flat), .helpra-panel) .helpra-card:not(.helpra-card--flat) {
+  --helpra-attachment-bg: var(--card-bg);
+  --helpra-attachment-control-bg: var(--card-in);
+  --helpra-button-bg: var(--card-bg);
+  --helpra-input-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+  background: var(--card-in);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Flatten depth >= 3 cards (and any card nested inside an already-nested card) to prevent shadow-on-same-bg */
+:where(.helpra-card:not(.helpra-card--flat), .helpra-panel)
+  :where(.helpra-card:not(.helpra-card--flat))
+  .helpra-card:not(.helpra-card--flat),
+:where(.helpra-card--nested) .helpra-card:not(.helpra-card--flat) {
+  --helpra-attachment-bg: var(--card-in);
+  --helpra-attachment-control-bg: var(--card-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-input-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  --helpra-table-card-bg: var(--card-in);
+  --helpra-table-card-control-bg: var(--card-bg);
+  background: var(--card-bg);
+  box-shadow: none;
+}
+
+/* Modal / strong SetupWindowCard level 1: --panel-strong -> --composer-attachment-bg */
+:where(.helpra-modal, .helpra-setup__window--panel-strong) .helpra-card:not(.helpra-card--flat) {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+  --helpra-button-bg: var(--panel-strong);
+  --helpra-input-bg: var(--panel-strong);
+  --helpra-select-bg: var(--panel-strong);
+  --helpra-table-card-bg: var(--panel-strong);
+  --helpra-table-card-control-bg: var(--composer-attachment-bg);
+  background: var(--composer-attachment-bg);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Modal / strong SetupWindowCard level 2: --composer-attachment-bg -> --panel-strong */
+:where(.helpra-modal, .helpra-setup__window--panel-strong)
+  :where(.helpra-card:not(.helpra-card--flat))
+  .helpra-card:not(.helpra-card--flat) {
+  --helpra-attachment-bg: var(--composer-attachment-bg);
+  --helpra-attachment-control-bg: var(--panel-strong);
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-input-bg: var(--composer-attachment-bg);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  --helpra-table-card-bg: var(--composer-attachment-bg);
+  --helpra-table-card-control-bg: var(--panel-strong);
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Modal / strong SetupWindowCard level >= 3: flatten cleanly (box-shadow: none) while preserving levels 1-2 lift alternation */
+:where(.helpra-modal, .helpra-setup__window--panel-strong)
+  :where(.helpra-card:not(.helpra-card--flat))
+  :where(.helpra-card:not(.helpra-card--flat))
+  .helpra-card:not(.helpra-card--flat) {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+  --helpra-button-bg: var(--panel-strong);
+  --helpra-input-bg: var(--panel-strong);
+  --helpra-select-bg: var(--panel-strong);
+  --helpra-table-card-bg: var(--panel-strong);
+  --helpra-table-card-control-bg: var(--composer-attachment-bg);
+  background: var(--composer-attachment-bg);
+  box-shadow: none;
+}
+
+.helpra-card--flat {
+  --helpra-attachment-bg: inherit;
+  --helpra-attachment-control-bg: inherit;
+  --helpra-button-bg: inherit;
+  --helpra-select-bg: inherit;
+  --helpra-table-card-bg: inherit;
+  --helpra-table-card-control-bg: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+
+.helpra-card--none {
+  padding: 0;
+}
+
+.helpra-card--sm {
+  padding: var(--space-3);
+}
+
+.helpra-card--md {
+  padding: var(--space-4);
+}
+
+/* Full-bleed card header with edge-to-edge hairline */
+.helpra-card__header {
+  align-items: center;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.helpra-card--sm > .helpra-card__header {
+  margin-bottom: var(--space-3);
+  margin-inline: calc(-1 * var(--space-3));
+}
+
+.helpra-card--sm > .helpra-card__header:first-child {
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.helpra-card--md > .helpra-card__header {
+  margin-bottom: var(--space-4);
+  margin-inline: calc(-1 * var(--space-4));
+}
+
+.helpra-card--md > .helpra-card__header:first-child {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+.helpra-card__header-titles {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.helpra-card__header-title {
+  color: var(--ink);
+  font-size: var(--font-size-body);
+  font-weight: 660;
+  line-height: var(--line-height-compact);
+}
+
+.helpra-card__header-description {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-body);
+}
+
+.helpra-card__header-actions {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+/* CardList with inset row hairlines */
+.helpra-card__list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.helpra-card--sm > .helpra-card__list {
+  margin-inline: calc(-1 * var(--space-3));
+}
+
+.helpra-card--sm > .helpra-card__header + .helpra-card__list {
+  margin-top: calc(-1 * var(--space-3));
+}
+
+.helpra-card--sm > .helpra-card__list:last-child {
+  margin-bottom: calc(-1 * var(--space-3));
+}
+
+.helpra-card--md > .helpra-card__list {
+  margin-inline: calc(-1 * var(--space-4));
+}
+
+.helpra-card--md > .helpra-card__header + .helpra-card__list {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+.helpra-card--md > .helpra-card__list:last-child {
+  margin-bottom: calc(-1 * var(--space-4));
+}
+
+.helpra-card__list-item {
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  position: relative;
+}
+
+.helpra-card__list-item + .helpra-card__list-item::before {
+  background: var(--hairline-subtle);
+  content: "";
+  height: 1px;
+  inset-inline: var(--space-4);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+}
+
+.helpra-row-list {
+  display: grid;
+  min-width: 0;
+}
+
+.helpra-row-list--card {
+  gap: var(--gap-row);
+}
+
+.helpra-row-list--hairline {
+  gap: 0;
+}
+
+.helpra-row-card {
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  align-items: center;
+  background: var(--card-bg);
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  display: grid;
+  font: inherit;
+  gap: var(--space-3);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  padding: 12px 14px;
+  text-align: left;
+  transition: background var(--motion-fast), box-shadow var(--motion-fast);
+  width: 100%;
+}
+
+:where(.helpra-card:not(.helpra-card--flat)) .helpra-row-list--card > .helpra-row-card:not(.is-current) {
+  --helpra-button-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  background: var(--card-in);
+}
+
+.helpra-row-card.is-interactive {
+  cursor: pointer;
+}
+
+.helpra-row-card.is-interactive:hover:not(.is-current) {
+  background: var(--selectable-hover-bg);
+}
+
+.helpra-row-card.is-current {
+  background: var(--selectable-selected-bg);
+  box-shadow: var(--shadow-lift);
+}
+
+.helpra-row-card:focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--selectable-focus-ring);
+  outline: none;
+}
+
+.helpra-row-list--hairline > .helpra-row-card {
+  --helpra-button-bg: inherit;
+  --helpra-select-bg: inherit;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 16px 0;
+}
+
+.helpra-row-list--hairline > .helpra-row-card:focus-visible {
+  box-shadow: none;
+  outline: 1px solid var(--selectable-focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-row-list--hairline > .helpra-row-card + .helpra-row-card {
+  border-top: 1px solid var(--hairline);
+}
+
+.helpra-row-list--hairline > .helpra-row-card.is-current {
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  background: var(--selectable-selected-bg);
+  border-radius: var(--radius-control);
+  padding-inline: 12px;
+}
+
+.helpra-row-card__leading,
+.helpra-row-card__trailing {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-2);
+}
+
+.helpra-row-card__main {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.helpra-row-card__title {
+  color: var(--ink);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.helpra-row-card__description {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  font-weight: 450;
+  line-height: var(--line-height-body);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-row-card {
+    transition: none;
+  }
+}

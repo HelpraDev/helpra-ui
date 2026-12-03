@@ -1,0 +1,26 @@
+.helpra-gen-card {
+  display: grid; gap: 10px; box-sizing: border-box; width: min(100%, 32rem);
+  font: 13px/1.45 var(--font-ui); overflow-wrap: anywhere;
+}
+.helpra-gen-card > header {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  margin-inline: calc(-1 * var(--space-3)); padding: 0 var(--space-3) 8px; border-bottom: 1px solid var(--line);
+}
+.helpra-chat-message-row.is-peer .helpra-chat-message__bubble .helpra-gen-card {
+  background: var(--card-in); box-shadow: none;
+}
+.helpra-gen-card h3 { margin: 0; font-size: 14px; }
+.helpra-gen-card__choices { display: grid; }
+.helpra-gen-card__choices label { display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
+.helpra-gen-card input:is([type="radio"],[type="checkbox"]) { accent-color: var(--text-copper); }
+.helpra-gen-card__links { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.helpra-gen-card__links a { color: var(--client-ink); }
+.helpra-gen-card a.helpra-button { text-decoration: none; }
+.helpra-gen-card__settings { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 4px 12px; }
+.helpra-gen-card__settings dt { color: var(--text-muted); }
+.helpra-gen-card__settings dd { margin: 0; }
+.helpra-gen-card__settings code { white-space: pre-wrap; }
+.helpra-gen-card__group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.helpra-gen-card__group legend { padding: 0; font-weight: 600; }
+.helpra-gen-card__migration { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 5px 0; }
+.helpra-gen-card__migration label { display: flex; align-items: center; gap: 6px; }

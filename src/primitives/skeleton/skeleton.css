@@ -1,0 +1,91 @@
+.helpra-sk {
+  animation: helpra-sk-sweep var(--motion-shimmer);
+  background-attachment: fixed;
+  background-color: var(--helpra-sk-fill);
+  background-image: linear-gradient(90deg, transparent 0, var(--helpra-sk-highlight) 50%, transparent 100%);
+  background-position: calc(-1 * var(--helpra-sk-sweep-width)) 0;
+  background-repeat: no-repeat;
+  background-size: var(--helpra-sk-sweep-width) 100%;
+  border-radius: var(--radius-control-xs);
+  display: block;
+  flex: none;
+  max-width: 100%;
+}
+
+@keyframes helpra-sk-sweep {
+  from {
+    background-position: calc(-1 * var(--helpra-sk-sweep-width)) 0;
+  }
+
+  to {
+    background-position: 100vw 0;
+  }
+}
+
+.helpra-sk--line {
+  border-radius: var(--radius-tail);
+  height: 10px;
+}
+
+.helpra-sk--line-lg {
+  border-radius: var(--radius-tail);
+  height: 14px;
+}
+
+.helpra-sk--line-xl {
+  height: 22px;
+}
+
+.helpra-sk--circle {
+  border-radius: 50%;
+}
+
+.helpra-sk--icon {
+  border-radius: var(--radius-detail);
+  height: 14px;
+  width: 14px;
+}
+
+.helpra-sk--block {
+  border-radius: var(--radius-block);
+  min-height: 24px;
+}
+
+.helpra-sk--card {
+  border-radius: var(--radius-panel);
+  min-height: 72px;
+}
+
+.helpra-skeleton[data-skeleton-phase="pending"] .helpra-sk {
+  visibility: hidden;
+}
+
+.helpra-skeleton__status {
+  block-size: 1px;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+}
+
+.helpra-sk-reveal {
+  animation: helpra-sk-reveal var(--motion-base) both;
+}
+
+@keyframes helpra-sk-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-sk {
+    animation: none;
+    background-image: none;
+  }
+
+  .helpra-sk-reveal {
+    animation: none;
+  }
+}

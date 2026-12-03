@@ -1,0 +1,286 @@
+/* Desktop work stage: auto-rounds edges adjacent to visible dark (--bg) panels */
+.helpra-stage {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+  background: var(--window);
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.helpra-shell[data-left-panel="open"] > .helpra-stage,
+.helpra-shell:not([data-left-panel]) > .helpra-stage {
+  border-bottom-left-radius: var(--radius-window);
+  border-top-left-radius: var(--radius-window);
+  box-shadow: var(--shadow-panel-edge);
+}
+
+.helpra-shell[data-right-panel="canvas"] > .helpra-stage {
+  border-bottom-right-radius: var(--radius-window);
+  border-top-right-radius: var(--radius-window);
+  box-shadow: var(--shadow-panel-edge);
+}
+
+.helpra-right-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.helpra-right-panel[data-surface="canvas"] {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  margin-inline-start: 10px;
+}
+
+.helpra-right-panel[data-surface="floating"] {
+  --helpra-attachment-bg: var(--composer-attachment-bg);
+  --helpra-attachment-control-bg: var(--panel-strong);
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  --helpra-table-card-bg: var(--composer-attachment-bg);
+  --helpra-table-card-control-bg: var(--panel-strong);
+  background: var(--panel-strong);
+  border: 0;
+  border-radius: var(--radius-window);
+  box-shadow: var(--shadow-lift);
+  inset: calc(var(--window-header-height, var(--works-window-header-height, 56px)) + 10px) 12px 12px auto;
+  overflow: hidden;
+  position: absolute;
+  width: var(--helpra-right-panel-width, 316px);
+  z-index: 20;
+}
+
+@media (min-width: 961px) {
+  .helpra-shell[data-right-panel="floating"] > .helpra-stage > .helpra-stage__body {
+    padding-inline-end: calc(var(--helpra-right-panel-width, 316px) + 24px);
+  }
+}
+
+.helpra-stage__topbar {
+  align-items: center;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+  justify-content: space-between;
+  min-height: var(--works-window-header-height);
+  padding: 0 20px;
+}
+
+.helpra-stage__topbar--actions-only {
+  border-bottom: 0;
+  justify-content: flex-end;
+}
+
+.helpra-stage__title-group {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.helpra-stage__eyebrow {
+  color: var(--text-muted);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.helpra-stage__title-row {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.helpra-stage__title-icon {
+  align-items: center;
+  color: var(--window-title-icon);
+  display: inline-flex;
+  flex: none;
+}
+
+.helpra-stage__title {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: var(--sidebar-title-weight);
+  line-height: 1.25;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-stage__crumb-back {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 560;
+  padding: 2px 4px;
+}
+
+.helpra-stage__crumb-back:hover {
+  color: var(--ink);
+}
+
+.helpra-stage__crumb-sep {
+  color: var(--text-muted);
+  flex: none;
+}
+
+.helpra-stage__actions {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+}
+
+.helpra-stage__subtitle {
+  color: var(--text-muted);
+  font-size: var(--font-size-body);
+  margin: 0;
+  padding: 10px 20px 0;
+}
+
+.helpra-stage__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* MobileStack */
+.helpra-mobile-stack {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.helpra-mobile-stack__bar {
+  align-items: center;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+.helpra-mobile-stack__back {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  color: var(--text-copper);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 4px;
+  padding: 6px 8px;
+}
+
+@media (max-width: 760px) {
+  .helpra-shell,
+  .helpra-shell[data-left-panel="closed"],
+  .helpra-shell[data-left-panel="open"][data-right-panel="canvas"],
+  .helpra-shell[data-left-panel="closed"][data-right-panel="canvas"],
+  .helpra-shell:not([data-left-panel])[data-right-panel="canvas"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .helpra-mobile-bar {
+    align-items: center;
+    background: var(--bg);
+    display: flex;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 12px;
+  }
+
+  .helpra-mobile-bar__menu {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-control-xs);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    width: 36px;
+  }
+
+  .helpra-mobile-bar__title {
+    flex: 1 1 auto;
+    font-size: 15px;
+    font-weight: 640;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .helpra-sidebar {
+    display: none;
+  }
+
+  .helpra-shell.is-mobile-menu-open .helpra-sidebar {
+    background: var(--bg);
+    box-shadow: var(--shadow-overlay);
+    display: flex;
+    inset: 48px auto 0 0;
+    position: fixed;
+    width: min(280px, 84vw);
+    z-index: 90;
+  }
+
+  .helpra-stage,
+  .helpra-shell[data-left-panel="open"] > .helpra-stage,
+  .helpra-shell:not([data-left-panel]) > .helpra-stage,
+  .helpra-shell[data-right-panel="canvas"] > .helpra-stage {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .helpra-right-panel[data-surface="canvas"] {
+    margin-inline-start: 0;
+  }
+
+  .helpra-right-panel[data-surface="floating"] {
+    inset: auto 12px 12px 12px;
+    max-height: 60dvh;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-nav__item,
+  .helpra-sidebar__back,
+  .helpra-sidebar__collapse,
+  .helpra-theme-toggle {
+    transition: none;
+  }
+}

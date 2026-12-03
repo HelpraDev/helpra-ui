@@ -1,0 +1,292 @@
+/*
+ * @helpra/ui — Light Theme Tokens ("Гибрид" ceramic surface ladder)
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Typography */
+  --font-ui: Inter, "Inter Cyrillic", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-ui);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-size-caption: 11px;
+  --font-size-label: 12px;
+  --font-size-body: 13px;
+  --font-size-body-large: 15px;
+  --font-size-title: 18px;
+  --font-weight-body: 650;
+  --font-weight-label: 700;
+  --font-weight-action: 750;
+  --font-weight-strong: 850;
+  --line-height-tight: 1.05;
+  --line-height-compact: 1.2;
+  --line-height-body: 1.45;
+  --line-height-relaxed: 1.5;
+
+  /* Spacing & Layout */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --gap-row: 8px;
+  --gap-card: 12px;
+  --gap-section: 32px;
+  --window-pad-x: 40px;
+  --works-window-header-height: 49px;
+  --works-chat-max-width: 760px;
+  --composer-max-lines: 8;
+  --composer-max-lines-compact: 6;
+  --panel-min-width: 220px;
+  --panel-max-width: 480px;
+  --resize-hit-width: 14px;
+
+  /* Radii */
+  --radius-window: 17px;
+  --radius-composer: 15px;
+  --radius-card: 13px;
+  --radius-control: 8px;
+  --radius-tab: 7px;
+  --radius-detail: 6px;
+  --radius-pill: 999px;
+  --radius-tail: 4px;
+  --radius-overlay: 17px;
+  --radius-live-lg: 15px;
+  --radius-live: 13px;
+  --radius-panel: 13px;
+  --radius-block: 8px;
+  --radius-control-sm: 8px;
+  --radius-control-xs: 6px;
+  --works-radius-scale: 0.7;
+
+  /* Motion */
+  --motion-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-base: 200ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-slow: 300ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-shimmer: 1800ms linear infinite;
+  --motion-skeleton-delay: 300ms;
+  --motion-skeleton-hold: 400ms;
+
+  /* Surfaces (Light "Гибрид" ceramic surface ladder) */
+  --bg: #e8e3da;
+  --page-bg: var(--bg);
+  --panel: #edeae5;
+  --window: var(--panel);
+  --surface-panel: var(--panel);
+  --panel-strong: #fcfbf9;
+  --card-bg: #f7f5f1;
+  --card-in: #ffffff;
+  --composer-attachment-bg: #f4f1ec;
+  --field-bg: var(--panel-strong);
+  --float-bg: var(--card-bg);
+  --float-input: var(--card-in);
+  --input-on-window: var(--panel-strong);
+  --segmented-track-bg: #dcd7cf;
+  --segmented-selected-bg: var(--panel);
+  --segmented-selected-shadow: var(--shadow-lift);
+  --surface-panel-strong: #dad3c7;
+  --input: #f7f5f1;
+  --input-line: #8a7a69;
+  --line: #b0aba4;
+  --window-line: #dad3c7;
+  --hairline: color-mix(in srgb, var(--line) 48%, transparent);
+  --hairline-subtle: color-mix(in srgb, var(--line) 32%, transparent);
+  --scrim-bg: rgba(43, 33, 24, 0.28);
+  --action-menu-surface: var(--card-in);
+  --action-menu-on-card-in: var(--card-bg);
+  --action-menu-muted-ink: var(--text-muted);
+  --action-menu-danger-ink: #963d30;
+
+  /* Ink & Brand */
+  --ink: #3b3937;
+  --ink-surface: var(--ink);
+  --muted: #434341;
+  --muted-strong: color-mix(in srgb, var(--ink) 30%, var(--muted));
+  --text-muted: #434341;
+  --placeholder: var(--muted);
+  --text-copper: #9d452f;
+  --text-copper-card: var(--text-copper);
+  --text-copper-large: #cc5d35;
+  --text-error: #b14639;
+  --text-error-card: #b14639;
+  --text-success: #3f7f48;
+  --notice-ink: #94481f;
+  --logo-copper: #d37451;
+  --logo-copper-muted: #ad5c47;
+  --mascot: #bf7958;
+  --mascot-eye: #2b2118;
+  --resize-line: var(--logo-copper);
+  --accent: #c97454;
+  --blue: var(--accent);
+  --focus-ring: #827873;
+  --field-focus-ring: rgba(147, 108, 88, 0.38);
+
+  /* Primary & Action Controls (Works canon) */
+  --works-primary-bg: #bf7958;
+  --works-primary-ink: #ffffff;
+  --button-secondary-bg: var(--surface-panel-strong);
+  --button-hover-overlay: rgba(255, 255, 255, 0.18);
+  --button-primary-hover-overlay: rgba(55, 24, 13, 0.08);
+  --button-active-overlay: rgba(58, 51, 44, 0.1);
+  --surface-hover-overlay: color-mix(in srgb, var(--logo-copper) 10%, transparent);
+  --danger-button-bg: #f0d9d0;
+  --danger-button-ink: #8f2d22;
+  --disabled-bg: #ddd0bf;
+  --disabled-ink: #746b61;
+  --disabled-line: #bba58e;
+
+  /* Semantic Status & Alerts */
+  --green: #5a9a64;
+  --amber: #9f651d;
+  --red: #b14639;
+  --danger: var(--red);
+  --danger-text: var(--text-error);
+  --danger-strong: var(--text-error);
+  --prio-bg: color-mix(in srgb, #c96a43 80%, #3b3937);
+  --status-attention-bg: #b8554a;
+  --status-new-bg: #b8554a;
+  --status-new-ink: #ffffff;
+  --success-bg: #e7eddc;
+  --warning-bg: #f4e5c7;
+  --danger-bg: #f0d9d0;
+  --status-success-bg: #bfe5c2;
+  --status-warning-bg: #f7cf6e;
+  --status-danger-bg: #f4ad9c;
+  --status-accent-bg: #f5c6ad;
+  --status-neutral-bg: #e6e0d6;
+  --status-info-bg: #c3d8f5;
+
+  /* Badge Tokens (Works canon: calm rgba veil + neutral base ink) */
+  --badge-neutral-bg: rgba(55, 50, 44, 0.08);
+  --badge-neutral-ink: #3b3937;
+  --badge-accent-bg: rgba(211, 116, 81, 0.20);
+  --badge-accent-ink: #3b3937;
+  --badge-info-bg: rgba(120, 160, 210, 0.22);
+  --badge-info-ink: #3b3937;
+  --badge-success-bg: rgba(83, 145, 87, 0.20);
+  --badge-success-ink: #3b3937;
+  --badge-warning-bg: rgba(204, 144, 38, 0.22);
+  --badge-warning-ink: #3b3937;
+  --badge-danger-bg: rgba(188, 61, 47, 0.16);
+  --badge-danger-ink: #3b3937;
+
+  /* Selectable (no-selection-border invariant) */
+  --selectable-hover-tone: var(--logo-copper);
+  --selectable-hover-strength: 10%;
+  --selectable-selected-tone: #efcdbb;
+  --selectable-selected-strength: 100%;
+  --selectable-selected-hover-strength: 100%;
+  --selectable-selected-bg: #f2dfd3;
+  --selectable-hover-bg: #f4ece5;
+  --selectable-indicator-accent: #b45b3e;
+  --selectable-focus-ring: var(--focus-ring);
+  --selectable-row-hover-bg: color-mix(in srgb, var(--selectable-hover-tone) var(--selectable-hover-strength), transparent);
+  --selectable-row-selected-bg: var(--selectable-selected-bg);
+  --selectable-row-selected-hover-bg: var(--selectable-selected-bg);
+  --choice-track-bg: color-mix(in srgb, var(--panel) 72%, transparent);
+  --choice-track-on-surface-bg: rgba(58, 51, 44, 0.06);
+
+  /* Switch */
+  --switch-track-off-bg: #97918a;
+
+  /* Checkbox defaults with legacy token names */
+  --switch-off-bg: var(--segmented-track-bg);
+  --switch-off-border: #766a5e;
+  --switch-on-bg: var(--logo-copper-muted);
+  --switch-knob-on: var(--card-in);
+
+  /* Navigation, Shell & Window */
+  --nav-item-ink: #45413c;
+  --nav-item-hover-bg: rgba(44, 44, 43, 0.06);
+  --nav-item-active-bg: #f0c5ae;
+  --nav-item-active-icon: var(--ink);
+  --nav-item-active-weight: 620;
+  --sidebar-title-weight: 600;
+  --profile-avatar-bg: #efcdbb;
+  --profile-avatar-ink: #6b2a10;
+  --window-count-bg: #e2ad94;
+  --window-count-ink: #4a1c10;
+  --window-title-icon: #c4542a;
+  --theme-button-bg: var(--panel-strong);
+  --filter-field-bg: var(--button-secondary-bg);
+  --compact-rail-search-bg: #fef8ec;
+
+  /* Chat & Messaging */
+  --bubble-out-bg: #ecd5c7;
+  --bubble-out-ink: #4d3a30;
+  --chat-user-bg: var(--bubble-out-bg);
+  --chat-user-ink: var(--bubble-out-ink);
+  --workspace-chat-outgoing-bg: var(--bubble-out-bg);
+  --workspace-chat-outgoing-ink: var(--bubble-out-ink);
+  --workspace-chat-peer-avatar-bg: #eacdbc;
+  --client-ink: #3d65ab;
+  --feed-ink: #4d453d;
+  --feed-quiet: #6b6966;
+  --feed-quiet-icon: #787673;
+  --feed-link-ink: var(--text-copper);
+  --composer-audience-ink: var(--text-copper);
+
+  /* Diff */
+  --diff-del-bg: #f6bdb6;
+  --diff-del-ink: #9e1f17;
+  --diff-add-bg: #d4ecd1;
+  --diff-add-ink: #23692f;
+  --diff-mark-bg: #fde0dc;
+
+  /* Labels & Tags */
+  --note-label-copper-bg: #efd3bd;
+  --note-label-red-bg: #e9bdb3;
+  --note-label-amber-bg: #ead19b;
+  --note-label-green-bg: #d1e3c4;
+  --note-label-teal-bg: #bfded7;
+  --note-label-blue-bg: #c7d7ea;
+  --note-label-violet-bg: #d9cce7;
+  --note-label-gray-bg: #dcd5ca;
+  --note-label-copper-dot: #d37451;
+  --note-label-red-dot: #c85a48;
+  --note-label-amber-dot: #c98d22;
+  --note-label-green-dot: #5f9b69;
+  --note-label-teal-dot: #3a9d93;
+  --note-label-blue-dot: #5584c9;
+  --note-label-violet-dot: #8b66c4;
+  --note-label-gray-dot: #8d8880;
+
+  /* Charts */
+  --chart-1: var(--logo-copper);
+  --chart-2: color-mix(in srgb, var(--green) 92%, var(--ink));
+  --chart-3: color-mix(in srgb, var(--client-ink) 78%, var(--note-label-blue-dot));
+  --chart-4: color-mix(in srgb, var(--note-label-amber-dot) 68%, var(--amber));
+  --chart-5: color-mix(in srgb, var(--note-label-violet-dot) 88%, var(--ink));
+  --chart-6: var(--note-label-gray-dot);
+  --chart-track: var(--note-label-gray-dot);
+  --chart-tip-bg: var(--panel-strong);
+
+  /* Skeletons */
+  --skeleton-base: rgba(77, 69, 61, 0.08);
+  --skeleton-shine: rgba(211, 116, 81, 0.16);
+  --helpra-sk-fill: var(--skeleton-base);
+  --helpra-sk-highlight: var(--skeleton-shine);
+  --helpra-sk-sweep-width: 520px;
+
+  /* Toasts */
+  --toast-bg: #2e2a26;
+  --toast-ink: #f7f4ee;
+  --toast-icon: #79bd85;
+  --toast-icon-error: #ee735f;
+  --toast-action: #f0b36a;
+
+  /* Elevation & Shadows */
+  --shadow-tight: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.09);
+  --shadow: var(--shadow-tight);
+  --shadow-lift: 0 0.5px 0.5px rgba(0, 0, 0, 0.1), 0 1px 1.5px -1px rgba(0, 0, 0, 0.12);
+  --shadow-lift-filter: drop-shadow(0 0.5px 0.5px rgba(0, 0, 0, 0.1)) drop-shadow(0 1px 0.75px rgba(0, 0, 0, 0.08));
+  --shadow-panel-edge: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-overlay: 0 1px 2px rgba(0, 0, 0, 0.07), 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 2px 6px rgba(0, 0, 0, 0.08), 0 6px 16px rgba(0, 0, 0, 0.14);
+  --shadow-fab: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 10px rgba(0, 0, 0, 0.13);
+}

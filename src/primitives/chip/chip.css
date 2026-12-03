@@ -1,0 +1,133 @@
+/* Canonical FilterChip & ActionChip: always lifted (--shadow-lift), nearest-surface fill, zero selection border. */
+:where(:root, [data-theme="light"], [data-theme="dark"]) {
+  --helpra-chip-bg: var(--panel-strong);
+}
+
+.helpra-chip {
+  align-items: center;
+  background-color: var(--helpra-chip-bg, var(--panel-strong));
+  border: 0;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font-family: var(--font-ui);
+  font-weight: 560;
+  gap: 6px;
+  justify-content: center;
+  line-height: 1;
+  max-width: 100%;
+  text-transform: none;
+  transition: background-color var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+  white-space: nowrap;
+}
+
+.helpra-chip--sm {
+  font-size: var(--font-size-label);
+  min-height: 28px;
+  padding: 0 10px;
+}
+
+.helpra-chip--md {
+  font-size: var(--font-size-body);
+  min-height: 32px;
+  padding: 0 12px;
+}
+
+.helpra-chip--pill {
+  border-radius: var(--radius-pill);
+}
+
+.helpra-chip--rounded {
+  border-radius: var(--radius-control);
+}
+
+.helpra-chip:not(:disabled):hover:not(.is-selected):not([aria-pressed="true"]) {
+  background-color: color-mix(in srgb, var(--logo-copper) 22%, var(--helpra-chip-bg, var(--panel-strong)));
+}
+
+.helpra-chip:is(.is-selected, [aria-pressed="true"], [data-selected="true"]):not(:disabled) {
+  background-color: var(--selectable-selected-bg);
+  border: 0;
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+}
+
+.helpra-chip:focus-visible,
+.helpra-chip:is(.is-selected, [aria-pressed="true"], [data-selected="true"]):not(:disabled):focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-chip:disabled {
+  background-color: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-chip__icon {
+  align-items: center;
+  color: var(--text-muted);
+  display: inline-flex;
+  flex: none;
+}
+
+.helpra-chip:is(.is-selected, [aria-pressed="true"]):not(:disabled) .helpra-chip__icon,
+.helpra-chip:not(:disabled):hover .helpra-chip__icon {
+  color: var(--ink);
+}
+
+.helpra-chip:disabled .helpra-chip__icon,
+.helpra-chip:disabled .helpra-chip__count {
+  color: var(--disabled-ink);
+}
+
+.helpra-chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.helpra-chip__count {
+  color: var(--text-muted);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 640;
+}
+
+.helpra-chip:not(:disabled):hover .helpra-chip__count,
+.helpra-chip:is(.is-selected, [aria-pressed="true"]):not(:disabled) .helpra-chip__count {
+  color: color-mix(in srgb, var(--ink) 80%, var(--text-muted));
+}
+
+@media (forced-colors: active) {
+  .helpra-chip {
+    border: 1px solid ButtonText;
+  }
+
+  .helpra-chip:is(.is-selected, [aria-pressed="true"], [data-selected="true"]):not(:disabled) {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .helpra-chip:is(.is-selected, [aria-pressed="true"], [data-selected="true"]):not(:disabled) .helpra-chip__icon,
+  .helpra-chip:is(.is-selected, [aria-pressed="true"], [data-selected="true"]):not(:disabled) .helpra-chip__count {
+    color: HighlightText;
+  }
+
+  .helpra-chip:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-chip {
+    transition: none;
+  }
+}

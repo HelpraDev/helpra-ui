@@ -1,0 +1,147 @@
+/* Composer */
+.helpra-composer-wrap,
+.helpra-composer {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.helpra-composer__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.helpra-composer-shell,
+.helpra-composer__surface {
+  --helpra-attachment-bg: var(--composer-attachment-bg);
+  --helpra-attachment-control-bg: var(--panel-strong);
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  --helpra-table-card-bg: var(--composer-attachment-bg);
+  --helpra-table-card-control-bg: var(--panel-strong);
+  align-items: flex-end;
+  background: var(--panel-strong);
+  border: 0;
+  border-radius: var(--radius-composer);
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.helpra-composer-shell {
+  align-items: stretch;
+  flex-direction: column;
+}
+
+.helpra-composer-shell.is-compact {
+  align-items: flex-end;
+  flex-direction: row;
+}
+
+.helpra-composer-shell__toolbar {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.helpra-composer-shell__toolbar-start,
+.helpra-composer-shell__toolbar-end,
+.helpra-composer__tools {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+}
+
+.helpra-composer__input {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  flex: 1 1 auto;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  max-height: calc(var(--composer-max-lines) * 1.45em);
+  min-height: 24px;
+  min-width: 0;
+  outline: none;
+  padding: 4px 2px;
+  resize: none;
+  width: 100%;
+}
+
+.helpra-composer--compact .helpra-composer__input {
+  max-height: calc(var(--composer-max-lines-compact) * 1.45em);
+}
+
+.helpra-composer-shell:has(.helpra-composer__input:focus-visible),
+.helpra-composer__surface:has(.helpra-composer__input:focus-visible) {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--field-focus-ring);
+}
+
+.helpra-composer__input:focus-visible {
+  outline: 1px solid var(--field-focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-composer-shell:has(.helpra-composer__input:focus-visible) .helpra-composer__input:focus-visible,
+.helpra-composer__surface:has(.helpra-composer__input:focus-visible) .helpra-composer__input:focus-visible {
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  .helpra-composer-shell:has(.helpra-composer__input:focus-visible),
+  .helpra-composer__surface:has(.helpra-composer__input:focus-visible) {
+    outline: 1px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+.helpra-composer__input::placeholder {
+  color: var(--placeholder);
+}
+
+.helpra-composer__send {
+  align-items: center;
+  background: var(--works-primary-bg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-lift);
+  color: var(--works-primary-ink);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 32px;
+  justify-content: center;
+  transition: background var(--motion-fast), opacity var(--motion-fast);
+  width: 32px;
+}
+
+.helpra-composer__send:disabled {
+  background: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-composer__send:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-composer__spinner {
+  animation: helpra-spin 900ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-composer__send,
+  .helpra-composer__spinner {
+    animation: none;
+    transition: none;
+  }
+}

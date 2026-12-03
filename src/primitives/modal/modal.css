@@ -1,0 +1,83 @@
+.helpra-modal-backdrop {
+  align-items: center;
+  background: var(--scrim-bg);
+  display: grid;
+  inset: 0;
+  justify-items: center;
+  padding: var(--space-4);
+  position: fixed;
+  z-index: 1200;
+}
+
+.helpra-modal {
+  --helpra-attachment-bg: var(--composer-attachment-bg);
+  --helpra-attachment-control-bg: var(--panel-strong);
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  --helpra-table-card-bg: var(--composer-attachment-bg);
+  --helpra-table-card-control-bg: var(--panel-strong);
+  background: var(--panel-strong);
+  border: 0;
+  border-radius: var(--radius-overlay);
+  box-shadow: var(--shadow-modal);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: min(86dvh, 720px);
+  max-width: 100%;
+  outline: none;
+  overflow: hidden;
+  padding: 20px;
+  width: min(520px, 100%);
+}
+
+.helpra-modal__header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.helpra-modal__titles {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.helpra-modal__header h2 {
+  color: var(--ink);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  line-height: var(--line-height-compact);
+  margin: 0;
+}
+
+.helpra-modal__header p {
+  color: var(--text-muted);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  margin: 0;
+}
+
+.helpra-modal__close {
+  flex: none;
+  min-height: 32px;
+  padding: 0;
+  width: 32px;
+}
+
+.helpra-modal__body {
+  display: grid;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.helpra-modal__footer {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}

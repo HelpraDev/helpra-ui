@@ -1,0 +1,171 @@
+/* Matte Ceramic / Graphite DiffCard (zero border, full-bleed pastel -/+ stripes) */
+.helpra-diff-block {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.helpra-diff-card {
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  background: var(--card-bg);
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.helpra-diff-card__head {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 14px 7px;
+}
+
+.helpra-diff-card__icon {
+  align-items: center;
+  color: var(--text-copper);
+  display: inline-flex;
+  flex: none;
+}
+
+.helpra-diff-card__title {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 660;
+  line-height: 1.3;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-diff-card__meta {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.helpra-diff-card__body {
+  display: grid;
+  padding: 0 0 7px;
+}
+
+.helpra-diff-line {
+  color: var(--ink);
+  display: grid;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  gap: 8px;
+  grid-template-columns: 18px minmax(0, 1fr);
+  line-height: 1.45;
+  padding: 3px 14px 3px 10px;
+}
+
+.helpra-diff-line::before {
+  color: var(--text-muted);
+  content: "";
+  font-weight: 700;
+  text-align: center;
+}
+
+.helpra-diff-line.is-heading > span {
+  font-weight: 680;
+}
+
+.helpra-diff-line.is-removed {
+  background: var(--diff-del-bg);
+}
+
+.helpra-diff-line.is-removed::before {
+  color: var(--diff-del-ink);
+  content: "−";
+}
+
+.helpra-diff-line.is-removed > span {
+  color: var(--diff-del-ink);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.helpra-diff-line.is-added {
+  background: var(--diff-add-bg);
+}
+
+.helpra-diff-line.is-added::before {
+  color: var(--diff-add-ink);
+  content: "+";
+}
+
+.helpra-diff-line.is-added > span {
+  color: var(--diff-add-ink);
+  font-weight: 560;
+}
+
+.helpra-diff-line.is-note > span {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+}
+
+.helpra-diff-card__expanded {
+  border-top: 1px solid var(--hairline-subtle);
+  padding: 6px 0;
+}
+
+.helpra-diff-card__foot {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--text-copper);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  gap: 6px;
+  justify-content: flex-start;
+  padding: 6px 14px 9px;
+  text-align: left;
+  width: 100%;
+}
+
+.helpra-diff-card__foot:hover {
+  background: var(--selectable-hover-bg);
+}
+
+.helpra-diff-card__foot:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: -1px;
+}
+
+.helpra-diff-card__chevron {
+  transition: transform var(--motion-fast);
+}
+
+.helpra-diff-card__foot.is-expanded .helpra-diff-card__chevron {
+  transform: rotate(180deg);
+}
+
+.helpra-diff-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-diff-card__chevron {
+    transition: none;
+  }
+}

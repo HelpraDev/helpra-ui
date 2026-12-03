@@ -1,0 +1,85 @@
+/* FloatingBar & FloatingPill: zero borders, nearest-surface adaptive fill, canonical lift/overlay shadow. */
+:where(:root, [data-theme="light"], [data-theme="dark"]) {
+  --helpra-floating-panel-bg: var(--card-in);
+  --helpra-floating-panel-control-bg: var(--card-bg);
+  --helpra-floating-strong-bg: var(--card-in);
+  --helpra-floating-control-bg: var(--card-bg);
+}
+
+.helpra-floating-bar {
+  align-items: center;
+  border: 0;
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  display: inline-flex;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px;
+}
+
+.helpra-floating-pill {
+  border-radius: var(--radius-pill);
+  padding: 4px 8px;
+}
+
+.helpra-floating-bar--horizontal {
+  flex-direction: row;
+}
+
+.helpra-floating-bar--vertical {
+  flex-direction: column;
+}
+
+.helpra-floating-bar--panel {
+  --helpra-button-bg: var(--helpra-floating-panel-control-bg, var(--card-bg));
+  --helpra-chip-bg: var(--helpra-floating-panel-control-bg, var(--card-bg));
+  --helpra-choice-card-bg: var(--helpra-floating-panel-control-bg, var(--card-bg));
+  --helpra-select-bg: var(--helpra-floating-panel-control-bg, var(--card-bg));
+  background-color: var(--helpra-floating-panel-bg, var(--card-in));
+}
+
+.helpra-floating-bar--panel-strong {
+  --helpra-button-bg: var(--helpra-floating-control-bg, var(--card-bg));
+  --helpra-chip-bg: var(--helpra-floating-control-bg, var(--card-bg));
+  --helpra-choice-card-bg: var(--helpra-floating-control-bg, var(--card-bg));
+  --helpra-select-bg: var(--helpra-floating-control-bg, var(--card-bg));
+  background-color: var(--helpra-floating-strong-bg, var(--card-in));
+}
+
+.helpra-floating-bar--lift {
+  box-shadow: var(--shadow-lift);
+}
+
+.helpra-floating-bar--overlay {
+  box-shadow: var(--shadow-overlay);
+}
+
+.helpra-floating-bar__divider,
+.helpra-floating-bar__divider--vertical,
+.helpra-floating-bar__divider[data-orientation="vertical"] {
+  background: var(--hairline);
+  display: block;
+  flex: none;
+  height: 18px;
+  width: 1px;
+}
+
+.helpra-floating-bar__divider--horizontal,
+.helpra-floating-bar__divider[data-orientation="horizontal"] {
+  background: var(--hairline);
+  display: block;
+  flex: none;
+  height: 1px;
+  width: 18px;
+}
+
+@media (forced-colors: active) {
+  .helpra-floating-bar {
+    border: 1px solid CanvasText;
+  }
+
+  .helpra-floating-bar__divider {
+    background: CanvasText;
+  }
+}

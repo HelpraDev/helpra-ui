@@ -1,0 +1,73 @@
+.helpra-tabs {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.helpra-tabs__list {
+  align-items: center;
+  background: var(--segmented-track-bg);
+  border: 0;
+  border-radius: var(--radius-control);
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 3px;
+  width: fit-content;
+}
+
+.helpra-tabs__tab {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-tab);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  gap: 6px;
+  isolation: isolate;
+  min-height: 30px;
+  padding: 0 11px;
+  position: relative;
+  transition: background var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+  white-space: nowrap;
+}
+
+.helpra-tabs__tab:hover:not(:disabled):not(.is-active) {
+  color: var(--ink);
+}
+
+.helpra-tabs__tab.is-active {
+  background: var(--segmented-selected-bg);
+  box-shadow: var(--segmented-selected-shadow);
+  color: var(--ink);
+}
+
+.helpra-tabs__tab:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-tabs__tab:disabled {
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-tabs__badge {
+  align-items: center;
+  display: inline-flex;
+}
+
+.helpra-tabs__panel {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-tabs__tab {
+    transition: none;
+  }
+}

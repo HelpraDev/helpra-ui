@@ -1,0 +1,158 @@
+.helpra-state {
+  align-items: start;
+  border-radius: var(--radius-panel);
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: auto minmax(0, 1fr);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.helpra-state--screen {
+  align-content: center;
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
+  justify-items: center;
+  min-height: 220px;
+  padding: 28px;
+  text-align: center;
+}
+
+.helpra-state--list {
+  gap: var(--space-2);
+  padding: 12px;
+}
+
+.helpra-state--form {
+  gap: var(--space-2);
+  padding: 10px 12px;
+}
+
+.helpra-state--loading {
+  background: color-mix(in srgb, var(--logo-copper) 10%, var(--panel-strong));
+}
+
+.helpra-state--error {
+  background: color-mix(in srgb, var(--danger-bg) 52%, var(--panel-strong));
+}
+
+.helpra-state--forbidden {
+  background: color-mix(in srgb, var(--warning-bg) 58%, var(--panel-strong));
+}
+
+.helpra-state--empty {
+  background: transparent;
+}
+
+.helpra-state__icon {
+  align-items: center;
+  background: color-mix(in srgb, var(--window) 70%, transparent);
+  border-radius: var(--radius-detail);
+  color: var(--logo-copper);
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.helpra-state--error .helpra-state__icon {
+  color: var(--red);
+}
+
+.helpra-state--forbidden .helpra-state__icon {
+  color: var(--amber);
+}
+
+.helpra-state__spinner {
+  animation: helpra-spin 900ms linear infinite;
+}
+
+@keyframes helpra-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.helpra-state__body {
+  min-width: 0;
+}
+
+.helpra-state__title {
+  color: var(--ink);
+  font-size: var(--font-size-title);
+  line-height: var(--line-height-compact);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.helpra-state__description {
+  color: var(--text-muted);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-body);
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.helpra-state__report {
+  align-items: center;
+  background: var(--button-secondary-bg);
+  border: 0;
+  border-radius: var(--radius-control-sm);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-action);
+  margin: var(--space-2) 0 0;
+  min-height: 34px;
+  padding: 0 10px;
+}
+
+.helpra-state__report:hover {
+  background-image: linear-gradient(var(--button-hover-overlay), var(--button-hover-overlay));
+}
+
+.helpra-state__report:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-state__action {
+  grid-column: 2;
+}
+
+.helpra-state--screen .helpra-state__action {
+  grid-column: 1;
+  justify-self: center;
+  margin-top: var(--space-1);
+}
+
+.helpra-state--screen .helpra-state__title {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.helpra-state--screen .helpra-state__description {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.helpra-state--list .helpra-state__title,
+.helpra-state--form .helpra-state__title {
+  font-size: var(--font-size-body);
+}
+
+.helpra-state--list .helpra-state__description,
+.helpra-state--form .helpra-state__description {
+  font-size: var(--font-size-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-state__spinner {
+    animation: none;
+  }
+}

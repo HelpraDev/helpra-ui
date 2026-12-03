@@ -1,0 +1,137 @@
+.helpra-collapsible-code {
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  background: var(--card-bg);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-lift);
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.helpra-collapsible-code__bar {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px 4px 4px;
+}
+
+.helpra-collapsible-code__toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex: 1 1 auto;
+  font: inherit;
+  font-size: 12.5px;
+  gap: 10px;
+  justify-content: space-between;
+  min-height: 32px;
+  min-width: 0;
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.helpra-collapsible-code__toggle:hover {
+  background: var(--selectable-hover-bg);
+}
+
+.helpra-collapsible-code__toggle:focus-visible,
+.helpra-collapsible-code__copy:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-collapsible-code__lead {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.helpra-collapsible-code__ico {
+  color: var(--text-copper);
+  display: inline-flex;
+  flex: none;
+}
+
+.helpra-collapsible-code__title {
+  color: var(--ink);
+  font-weight: 620;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-collapsible-code__meta {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.helpra-collapsible-code__action {
+  align-items: center;
+  color: var(--text-copper);
+  display: inline-flex;
+  flex: none;
+  font-size: 12px;
+  font-weight: 620;
+  gap: 4px;
+}
+
+.helpra-collapsible-code__chevron {
+  transition: transform var(--motion-fast);
+}
+
+.helpra-collapsible-code.is-open .helpra-collapsible-code__chevron {
+  transform: rotate(180deg);
+}
+
+.helpra-collapsible-code__copy {
+  align-items: center;
+  background: var(--card-in);
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 9px;
+}
+
+.helpra-collapsible-code__copy:hover {
+  background: var(--selectable-hover-bg);
+}
+
+.helpra-collapsible-code__pre {
+  --helpra-button-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  background: var(--card-in);
+  border-top: 1px solid var(--hairline-subtle);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.48;
+  margin: 0;
+  overflow-x: auto;
+  padding: 12px 14px;
+  tab-size: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-collapsible-code__chevron {
+    transition: none;
+  }
+}

@@ -1,0 +1,227 @@
+/*
+ * @helpra/ui — Dark Theme Tokens ("Графит" matte graphite surface ladder)
+ */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --radius-window: 17px;
+
+  /* Surfaces (Dark "Графит" matte graphite surface ladder) */
+  --bg: #1d1d1d;
+  --page-bg: var(--bg);
+  --panel: #2a2a2a;
+  --window: var(--panel);
+  --surface-panel: var(--panel);
+  --panel-strong: #363636;
+  --card-bg: #3a3a3a;
+  --card-in: #454545;
+  --composer-attachment-bg: #404040;
+  --field-bg: var(--panel-strong);
+  --float-bg: var(--card-bg);
+  --float-input: var(--card-in);
+  --input-on-window: #414141;
+  --segmented-track-bg: #232323;
+  --segmented-selected-bg: var(--card-in);
+  --segmented-selected-shadow: var(--shadow-lift);
+  --surface-panel-strong: var(--panel-strong);
+  --input: #414141;
+  --input-line: #8c8c8c;
+  --line: #434343;
+  --window-line: #383634;
+  --hairline: color-mix(in srgb, var(--ink) 14%, transparent);
+  --hairline-subtle: color-mix(in srgb, var(--ink) 9%, transparent);
+  --scrim-bg: rgba(0, 0, 0, 0.52);
+  --action-menu-surface: var(--action-menu-on-card-in);
+  --action-menu-on-card-in: #4e4e4e;
+  --action-menu-muted-ink: #ccc8c3;
+  --action-menu-danger-ink: #f5b9a9;
+
+  /* Ink & Brand */
+  --ink: #e7e4de;
+  --ink-surface: #e7e4de;
+  --muted: #aaa5a0;
+  --muted-strong: color-mix(in srgb, var(--ink) 30%, var(--muted));
+  --text-muted: #b9b5b1;
+  --placeholder: var(--muted-strong);
+  --text-copper: #d98261;
+  --text-copper-card: #e6a890;
+  --text-copper-large: var(--logo-copper);
+  --text-error: #ee735f;
+  --text-error-card: #f5a092;
+  --text-success: #79bd85;
+  --notice-ink: #f0b36a;
+  --logo-copper: #d37451;
+  --logo-copper-muted: #ad5c47;
+  --mascot: #bf7958;
+  --mascot-eye: #2b2118;
+  --resize-line: var(--logo-copper);
+  --accent: #d36d57;
+  --blue: var(--accent);
+  --focus-ring: #9e928b;
+  --field-focus-ring: rgba(208, 167, 143, 0.38);
+
+  /* Primary & Action Controls (Works canon) */
+  --works-primary-bg: rgba(211, 116, 81, 0.42);
+  --works-primary-ink: #ffffff;
+  --button-secondary-bg: var(--panel-strong);
+  --button-hover-overlay: rgba(255, 255, 255, 0.06);
+  --button-primary-hover-overlay: rgba(255, 255, 255, 0.06);
+  --button-active-overlay: rgba(255, 255, 255, 0.12);
+  --surface-hover-overlay: rgba(255, 255, 255, 0.06);
+  --danger-button-bg: #4a2f29;
+  --danger-button-ink: #f0a796;
+  --disabled-bg: #3a3a3a;
+  --disabled-ink: #9c9791;
+  --disabled-line: #4f4f4f;
+
+  /* Semantic Status & Alerts */
+  --green: #79bd85;
+  --amber: #e0a23a;
+  --red: #ee735f;
+  --danger: var(--red);
+  --danger-text: var(--text-error);
+  --danger-strong: var(--text-error);
+  --prio-bg: #b4503f;
+  --status-attention-bg: #b4503f;
+  --status-new-bg: #b4503f;
+  --status-new-ink: #ffffff;
+  --success-bg: rgba(83, 145, 87, 0.22);
+  --warning-bg: rgba(204, 128, 38, 0.2);
+  --danger-bg: rgba(188, 61, 47, 0.22);
+  --status-success-bg: rgba(83, 145, 87, 0.3);
+  --status-warning-bg: rgba(204, 144, 38, 0.28);
+  --status-danger-bg: rgba(188, 61, 47, 0.22);
+  --status-accent-bg: rgba(211, 116, 81, 0.22);
+  --status-neutral-bg: #454545;
+  --status-info-bg: rgba(120, 160, 210, 0.24);
+
+  /* Badge Tokens (Works canon: calm rgba veil + neutral base ink) */
+  --badge-neutral-bg: rgba(231, 228, 222, 0.12);
+  --badge-neutral-ink: #e7e4de;
+  --badge-accent-bg: rgba(211, 116, 81, 0.22);
+  --badge-accent-ink: #e7e4de;
+  --badge-info-bg: rgba(120, 160, 210, 0.24);
+  --badge-info-ink: #e7e4de;
+  --badge-success-bg: rgba(83, 145, 87, 0.30);
+  --badge-success-ink: #e7e4de;
+  --badge-warning-bg: rgba(204, 144, 38, 0.28);
+  --badge-warning-ink: #e7e4de;
+  --badge-danger-bg: rgba(188, 61, 47, 0.22);
+  --badge-danger-ink: #e7e4de;
+
+  /* Selectable (no-selection-border invariant) */
+  --selectable-hover-tone: var(--panel-strong);
+  --selectable-hover-strength: 54%;
+  --selectable-selected-tone: var(--logo-copper);
+  --selectable-selected-strength: 16%;
+  --selectable-selected-hover-strength: 20%;
+  --selectable-selected-bg: #48372f;
+  --selectable-hover-bg: #413c39;
+  --selectable-indicator-accent: #d98261;
+  --selectable-focus-ring: var(--focus-ring);
+  --selectable-row-hover-bg: color-mix(in srgb, var(--selectable-hover-tone) var(--selectable-hover-strength), transparent);
+  --selectable-row-selected-bg: var(--selectable-selected-bg);
+  --selectable-row-selected-hover-bg: var(--selectable-selected-bg);
+  --choice-track-bg: color-mix(in srgb, var(--panel) 72%, transparent);
+  --choice-track-on-surface-bg: rgba(255, 255, 255, 0.05);
+
+  /* Switch */
+  --switch-track-off-bg: #646464;
+
+  /* Checkbox defaults with legacy token names */
+  --switch-off-bg: var(--segmented-track-bg);
+  --switch-off-border: var(--feed-quiet);
+  --switch-on-bg: var(--text-copper);
+  --switch-knob-on: var(--bg);
+
+  /* Navigation, Shell & Window */
+  --nav-item-ink: var(--muted);
+  --nav-item-hover-bg: color-mix(in srgb, var(--logo-copper) 14%, transparent);
+  --nav-item-active-bg: color-mix(in srgb, var(--logo-copper) 30%, transparent);
+  --nav-item-active-icon: var(--ink);
+  --nav-item-active-weight: 620;
+  --sidebar-title-weight: 600;
+  --profile-avatar-bg: color-mix(in srgb, var(--logo-copper) 32%, var(--bg));
+  --profile-avatar-ink: #f0c5ae;
+  --window-count-bg: color-mix(in srgb, var(--logo-copper) 36%, transparent);
+  --window-count-ink: #f3efe9;
+  --window-title-icon: #dc8c6d;
+  --theme-button-bg: var(--panel-strong);
+  --filter-field-bg: var(--button-secondary-bg);
+  --compact-rail-search-bg: var(--panel);
+
+  /* Chat & Messaging */
+  --bubble-out-bg: #5a4035;
+  --bubble-out-ink: #ffffff;
+  --chat-user-bg: var(--bubble-out-bg);
+  --chat-user-ink: #ffffff;
+  --workspace-chat-outgoing-bg: var(--bubble-out-bg);
+  --workspace-chat-outgoing-ink: var(--chat-user-ink);
+  --workspace-chat-peer-avatar-bg: color-mix(in srgb, var(--logo-copper) 32%, var(--panel-strong));
+  --client-ink: #7ba3e6;
+  --feed-ink: var(--ink);
+  --feed-quiet: #a8a39e;
+  --feed-quiet-icon: var(--feed-quiet);
+  --feed-link-ink: #dc8c6d;
+  --composer-audience-ink: var(--text-copper-card);
+
+  /* Diff */
+  --diff-del-bg: #5e3532;
+  --diff-del-ink: #ffb4ab;
+  --diff-add-bg: #2f4a34;
+  --diff-add-ink: #a8e3b2;
+  --diff-mark-bg: #4a2e2c;
+
+  /* Labels & Tags */
+  --note-label-copper-bg: rgba(211, 116, 81, 0.3);
+  --note-label-red-bg: rgba(212, 80, 63, 0.3);
+  --note-label-amber-bg: rgba(204, 144, 38, 0.28);
+  --note-label-green-bg: rgba(83, 145, 87, 0.3);
+  --note-label-teal-bg: rgba(56, 160, 148, 0.28);
+  --note-label-blue-bg: rgba(84, 130, 208, 0.3);
+  --note-label-violet-bg: rgba(143, 104, 204, 0.32);
+  --note-label-gray-bg: rgba(160, 156, 150, 0.22);
+  --note-label-copper-dot: #e08a66;
+  --note-label-red-dot: #ee735f;
+  --note-label-amber-dot: #e0a23a;
+  --note-label-green-dot: #79bd85;
+  --note-label-teal-dot: #55bdb0;
+  --note-label-blue-dot: #7ba3e6;
+  --note-label-violet-dot: #ad8ae0;
+  --note-label-gray-dot: #a39e97;
+
+  /* Charts */
+  --chart-1: var(--logo-copper);
+  --chart-2: var(--green);
+  --chart-3: var(--client-ink);
+  --chart-4: var(--amber);
+  --chart-5: var(--note-label-violet-dot);
+  --chart-6: var(--note-label-gray-dot);
+  --chart-track: color-mix(in srgb, var(--note-label-gray-dot) 82%, var(--card-bg));
+  --chart-tip-bg: var(--card-in);
+
+  /* Skeletons */
+  --skeleton-base: rgba(231, 228, 222, 0.09);
+  --skeleton-shine: rgba(211, 116, 81, 0.22);
+  --helpra-sk-fill: var(--skeleton-base);
+  --helpra-sk-highlight: var(--skeleton-shine);
+  --helpra-sk-sweep-width: 520px;
+
+  /* Toasts */
+  --toast-bg: #d9d5ce;
+  --toast-ink: #1f1b16;
+  --toast-icon: #2f6a40;
+  --toast-icon-error: #a8402c;
+  --toast-action: #8a3f2c;
+
+  /* Elevation & Shadows */
+  --shadow-tight: 0 1px 2px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.18);
+  --shadow: var(--shadow-tight);
+  --shadow-lift: 0 0.25px 0.5px rgba(0, 0, 0, 0.22), 0 0.5px 1px rgba(0, 0, 0, 0.12);
+  --shadow-lift-filter: drop-shadow(0 0.5px 0.5px rgba(0, 0, 0, 0.26)) drop-shadow(0 1px 0.75px rgba(0, 0, 0, 0.18));
+  --shadow-panel-edge: 0 1px 2px rgba(0, 0, 0, 0.26), 0 2px 4px rgba(0, 0, 0, 0.16);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --shadow-overlay: 0 1px 2px rgba(0, 0, 0, 0.20), 0 4px 12px rgba(0, 0, 0, 0.24);
+  --shadow-modal: 0 2px 6px rgba(0, 0, 0, 0.22), 0 6px 16px rgba(0, 0, 0, 0.28);
+  --shadow-fab: 0 1px 2px rgba(0, 0, 0, 0.20), 0 4px 10px rgba(0, 0, 0, 0.25);
+}

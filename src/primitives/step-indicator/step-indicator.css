@@ -1,0 +1,56 @@
+.helpra-steps {
+  align-items: center;
+  color: var(--text-muted);
+  display: inline-flex;
+  font-size: var(--font-size-label);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.helpra-steps__dots {
+  align-items: center;
+  display: inline-flex;
+  gap: 4px;
+}
+
+.helpra-steps__dots > i {
+  background: var(--segmented-track-bg);
+  border-radius: var(--radius-pill);
+  display: block;
+  height: 6px;
+  transition: width var(--motion-fast), background var(--motion-fast);
+  width: 6px;
+}
+
+.helpra-steps__dots > i.is-done {
+  background: color-mix(in srgb, var(--logo-copper) 52%, transparent);
+}
+
+.helpra-steps__dots > i.is-on {
+  background: var(--logo-copper);
+  width: 16px;
+}
+
+.helpra-steps__label {
+  color: var(--text-muted);
+}
+
+.helpra-enter-hint {
+  align-items: center;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border: 0;
+  border-radius: var(--radius-detail);
+  color: currentColor;
+  display: inline-flex;
+  font: inherit;
+  height: 20px;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-steps__dots > i {
+    transition: none;
+  }
+}

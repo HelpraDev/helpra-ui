@@ -1,0 +1,225 @@
+/* Portaled menus carry the card context from their trigger. */
+.helpra-card.helpra-card--nested,
+[data-theme][data-helpra-menu-on-card-in] {
+  --action-menu-surface: var(--action-menu-on-card-in);
+}
+
+/* Shared context menu and anchored ActionMenu surfaces */
+.helpra-context-menu,
+.helpra-action-menu__popup {
+  --helpra-button-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  background: var(--action-menu-surface);
+  border: 0;
+  border-radius: var(--radius-live);
+  box-shadow: var(--shadow-overlay);
+  color: var(--ink);
+  display: grid;
+  gap: 2px;
+  min-width: 196px;
+  padding: 6px;
+}
+
+.helpra-context-menu {
+  max-width: 300px;
+  position: fixed;
+  z-index: 2147483500;
+}
+
+.helpra-context-menu__header {
+  border-bottom: 1px solid var(--hairline-subtle);
+  display: grid;
+  gap: 2px;
+  margin-bottom: 4px;
+  padding: 4px 8px 6px;
+}
+
+.helpra-context-menu__kind {
+  color: var(--action-menu-muted-ink);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.helpra-context-menu__title {
+  color: var(--ink);
+  font-size: var(--font-size-body);
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-context-menu__separator,
+.helpra-action-menu__separator {
+  background: var(--hairline-subtle);
+  height: 1px;
+  margin: 4px 6px;
+}
+
+.helpra-action-menu__section-label {
+  color: var(--action-menu-muted-ink);
+  font-size: var(--font-size-caption);
+  font-weight: 620;
+  line-height: 1.3;
+  padding: 5px 8px 3px;
+}
+
+.helpra-context-menu__item,
+.helpra-action-menu__item {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control-sm);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: 560;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 8px;
+  text-align: left;
+  transition: background var(--motion-fast), color var(--motion-fast);
+  width: 100%;
+}
+
+.helpra-context-menu__item:hover:not(:disabled),
+.helpra-action-menu__item:hover:not(:disabled) {
+  background: var(--selectable-hover-bg);
+}
+
+.helpra-context-menu__item:focus-visible,
+.helpra-action-menu__item:focus-visible {
+  background: var(--selectable-hover-bg);
+  outline: 1px solid var(--focus-ring);
+  outline-offset: -1px;
+}
+
+.helpra-context-menu__item:disabled,
+.helpra-action-menu__item:disabled {
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-action-menu__item.is-danger {
+  color: var(--action-menu-danger-ink);
+}
+
+.helpra-context-menu__label,
+.helpra-action-menu__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-context-menu__shortcut,
+.helpra-action-menu__shortcut {
+  color: var(--action-menu-muted-ink);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-caption);
+  margin-left: auto;
+}
+
+.helpra-action-menu {
+  display: inline-flex;
+  position: relative;
+}
+
+.helpra-action-menu__trigger {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  min-width: 30px;
+  padding: 0 6px;
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+
+.helpra-action-menu__trigger:hover {
+  background: var(--selectable-hover-bg);
+  color: var(--ink);
+}
+
+.helpra-action-menu__trigger:not(.helpra-action-menu__trigger--select):focus-visible:not([data-pointer-focus]) {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-action-menu__trigger--select {
+  background-color: var(--helpra-select-bg, var(--card-in));
+  border-radius: var(--radius-control-sm);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  gap: 6px;
+  padding: 0 10px;
+  transition: background-color var(--motion-fast), box-shadow var(--motion-fast), color var(--motion-fast);
+}
+
+.helpra-action-menu__trigger--select:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--logo-copper) 15%, var(--helpra-select-bg, var(--card-in)));
+  color: var(--ink);
+}
+
+.helpra-action-menu__trigger--select:focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--field-focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-action-menu__trigger--select:disabled {
+  background-color: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-action-menu__popup.helpra-anchored-overlay {
+  min-width: min(196px, calc(100vw - 16px));
+}
+
+.helpra-action-menu__popup:not(.helpra-anchored-overlay) {
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 60;
+}
+
+.helpra-action-menu__popup[popover]:not(:popover-open) {
+  display: none;
+}
+
+.helpra-action-menu__popup--start:not(.helpra-anchored-overlay) {
+  left: 0;
+}
+
+.helpra-action-menu__popup--end:not(.helpra-anchored-overlay) {
+  right: 0;
+}
+
+.helpra-action-menu__icon {
+  align-items: center;
+  color: var(--action-menu-muted-ink);
+  display: inline-flex;
+  flex: none;
+}
+
+.helpra-action-menu__check {
+  color: var(--text-copper-card);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-context-menu__item,
+  .helpra-action-menu__item,
+  .helpra-action-menu__trigger,
+  .helpra-action-menu__trigger--select {
+    transition: none;
+  }
+}

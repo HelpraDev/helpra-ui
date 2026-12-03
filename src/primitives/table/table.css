@@ -1,0 +1,128 @@
+:where(:root, [data-theme="light"], [data-theme="dark"]) {
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+}
+
+.helpra-table-wrap,
+.helpra-table-wrap--card {
+  --helpra-attachment-bg: var(--helpra-table-card-control-bg, var(--card-in));
+  --helpra-attachment-control-bg: var(--helpra-table-card-bg, var(--card-bg));
+  --helpra-button-bg: var(--helpra-table-card-control-bg, var(--card-in));
+  --helpra-select-bg: var(--helpra-table-card-control-bg, var(--card-in));
+  background: var(--helpra-table-card-bg, var(--card-bg));
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  min-width: 0;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.helpra-table-wrap--embedded,
+:where(.helpra-card, .helpra-modal) .helpra-table-wrap:not(.helpra-table-wrap--edge):not(.helpra-table-wrap--explicit) {
+  --helpra-attachment-bg: var(--card-bg);
+  --helpra-attachment-control-bg: var(--card-in);
+  --helpra-button-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+  background: var(--card-in);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+}
+
+.helpra-table-wrap--edge {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+  background: var(--window);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.helpra-table {
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: var(--font-size-body);
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+.helpra-table__caption {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  padding: 10px 14px 6px;
+  text-align: left;
+}
+
+.helpra-table__header {
+  background: var(--segmented-track-bg);
+}
+
+.helpra-table__head {
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  font-weight: 640;
+  padding: 10px 14px;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.helpra-table__cell {
+  border-bottom: 1px solid var(--hairline-subtle);
+  color: var(--ink);
+  padding: 11px 14px;
+  vertical-align: middle;
+}
+
+.helpra-table__body .helpra-table__row:last-child .helpra-table__cell {
+  border-bottom: 0;
+}
+
+.helpra-table--dense .helpra-table__head,
+.helpra-table--dense .helpra-table__cell {
+  padding: 7px 12px;
+}
+
+.helpra-table__align--start {
+  text-align: left;
+}
+
+.helpra-table__align--center {
+  text-align: center;
+}
+
+.helpra-table__align--end {
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .helpra-table-wrap--stack .helpra-table__header {
+    display: none;
+  }
+
+  .helpra-table-wrap--stack .helpra-table__row {
+    border-bottom: 1px solid var(--hairline);
+    display: grid;
+    gap: 6px;
+    padding: 12px 14px;
+  }
+
+  .helpra-table-wrap--stack .helpra-table__cell {
+    border-bottom: 0;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    padding: 0;
+  }
+
+  .helpra-table-wrap--stack .helpra-table__cell[data-mobile-label]::before {
+    color: var(--text-muted);
+    content: attr(data-mobile-label);
+    font-weight: 600;
+  }
+}

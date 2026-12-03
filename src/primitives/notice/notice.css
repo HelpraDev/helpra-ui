@@ -1,0 +1,154 @@
+/* Calm Notice / InlineAlert: 5 semantic tones, zero border, zero shadow, >= 4.5:1 text contrast. */
+.helpra-notice {
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  align-items: flex-start;
+  background: var(--helpra-notice-bg, var(--card-bg));
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  color: var(--ink);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  padding: 11px 13px;
+}
+
+.helpra-notice--info {
+  background: color-mix(in srgb, var(--client-ink) 16%, var(--panel));
+}
+
+.helpra-notice--success {
+  background: color-mix(in srgb, var(--green) 16%, var(--panel));
+}
+
+.helpra-notice--warning {
+  background: color-mix(in srgb, var(--amber) 18%, var(--panel));
+}
+
+.helpra-notice--danger {
+  background: color-mix(in srgb, var(--red) 16%, var(--panel));
+}
+
+.helpra-notice__icon {
+  color: var(--text-copper);
+  display: inline-flex;
+  margin-top: 2px;
+}
+
+.helpra-notice--info .helpra-notice__icon {
+  color: var(--client-ink);
+}
+
+.helpra-notice--success .helpra-notice__icon {
+  color: var(--text-success);
+}
+
+.helpra-notice--warning .helpra-notice__icon {
+  color: var(--notice-ink);
+}
+
+.helpra-notice--danger .helpra-notice__icon {
+  color: var(--text-error);
+}
+
+.helpra-notice__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.helpra-notice__title {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 660;
+  line-height: 1.35;
+}
+
+.helpra-notice__body {
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.42;
+}
+
+.helpra-notice__body > p {
+  margin: 0;
+}
+
+.helpra-notice__action {
+  align-self: center;
+  flex: none;
+}
+
+/* SourceBanner: single-line provenance strip */
+.helpra-source-banner {
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  align-items: center;
+  background: var(--card-bg);
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 42px;
+  min-width: 0;
+  padding: 8px 14px;
+}
+
+.helpra-source-banner__who {
+  align-items: center;
+  color: var(--ink);
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-size: 13px;
+  gap: 8px;
+  min-width: 0;
+}
+
+.helpra-source-banner__badge {
+  align-items: center;
+  background: var(--badge-accent-bg);
+  border-radius: var(--radius-pill);
+  color: var(--badge-accent-ink);
+  display: inline-flex;
+  flex: none;
+  font-size: 11px;
+  font-weight: 650;
+  height: 22px;
+  justify-content: center;
+  min-width: 24px;
+  padding: 0 7px;
+}
+
+.helpra-source-banner__source {
+  color: var(--ink);
+  font-weight: 660;
+}
+
+.helpra-source-banner__description {
+  color: var(--text-muted);
+}
+
+.helpra-source-banner__action {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+}
+
+.helpra-source-banner__time {
+  color: var(--text-muted);
+  flex: none;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .helpra-notice {
+    border: 1px solid CanvasText;
+  }
+}

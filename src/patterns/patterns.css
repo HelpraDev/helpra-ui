@@ -1,0 +1,27 @@
+/* Shared disclosure rows and action groups used by the composite patterns. */
+.helpra-pattern-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-detail);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+}
+.helpra-pattern-trigger:hover { background: var(--selectable-hover-bg); }
+.helpra-pattern-trigger:focus-visible { outline: 1px solid var(--focus-ring); outline-offset: -1px; }
+.helpra-pattern-trigger > svg:last-child { flex: none; margin-inline-start: auto; }
+.helpra-pattern-trigger[aria-expanded="true"] > svg:last-child,
+details[open] > summary.helpra-pattern-trigger > svg:last-child { transform: rotate(180deg); }
+summary.helpra-pattern-trigger { list-style: none; }
+summary.helpra-pattern-trigger::-webkit-details-marker { display: none; }
+.helpra-pattern-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.helpra-pattern-actions .helpra-button { max-width: 100%; }

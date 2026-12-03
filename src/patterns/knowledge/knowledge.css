@@ -1,0 +1,38 @@
+.helpra-knowledge {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  display: grid; grid-template-columns: minmax(10rem, 26%) minmax(0, 1fr);
+  min-width: 0; min-height: 0; height: 100%; background: var(--window); color: var(--ink);
+}
+.helpra-knowledge__sidebar { min-width: 0; overflow: auto; padding: 12px; border-inline-end: 1px solid var(--line); }
+.helpra-knowledge__document { min-width: 0; overflow: auto; }
+.helpra-knowledge__document > header {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--text-muted); font-size: 12px;
+}
+.helpra-knowledge__page { box-sizing: border-box; max-width: 52rem; margin: 0 auto; padding: clamp(16px, 4%, 40px); overflow-wrap: anywhere; }
+.helpra-knowledge-tree, .helpra-knowledge-tree ul { list-style: none; padding: 0; margin: 0; color: var(--ink); }
+.helpra-knowledge-tree ul { padding-inline-start: 14px; }
+.helpra-knowledge-tree__row {
+  display: flex; align-items: center; gap: 6px; padding: 5px 6px;
+  border-radius: var(--radius-detail); cursor: pointer; font: 13px/1.4 var(--font-ui); overflow-wrap: anywhere;
+}
+.helpra-knowledge-tree__row span { display: inline-flex; color: var(--text-muted); }
+.helpra-knowledge-tree__row:hover { background: var(--selectable-hover-bg); }
+.helpra-knowledge-tree [aria-selected="true"] > .helpra-knowledge-tree__row { background: var(--selectable-selected-bg); }
+.helpra-knowledge-tree li:focus-visible { outline: none; }
+.helpra-knowledge-tree li:focus-visible > .helpra-knowledge-tree__row { outline: 1px solid var(--focus-ring); outline-offset: -1px; }
+@media (forced-colors: active) {
+  .helpra-knowledge-tree [aria-selected="true"] > .helpra-knowledge-tree__row {
+    background-color: Highlight; color: HighlightText; forced-color-adjust: none;
+  }
+  .helpra-knowledge-tree [aria-selected="true"] > .helpra-knowledge-tree__row span { color: inherit; }
+  .helpra-knowledge-tree li:focus-visible > .helpra-knowledge-tree__row { outline-color: CanvasText; }
+  .helpra-knowledge-tree li[aria-selected="true"]:focus-visible > .helpra-knowledge-tree__row { outline-color: HighlightText; }
+}
+@media (max-width: 560px) {
+  .helpra-knowledge { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .helpra-knowledge__sidebar { max-height: 40vh; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+}

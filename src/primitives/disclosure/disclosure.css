@@ -1,0 +1,47 @@
+.helpra-disclosure {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--motion-fast), opacity var(--motion-fast);
+}
+
+.helpra-disclosure.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows var(--motion-base), opacity var(--motion-base);
+}
+
+.helpra-disclosure[hidden] {
+  display: none;
+}
+
+.helpra-disclosure__body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.helpra-disclosure:not(.is-open) > .helpra-disclosure__body {
+  visibility: hidden;
+}
+
+.helpra-details__summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.helpra-details__summary::-webkit-details-marker {
+  display: none;
+}
+
+.helpra-details__summary:focus-visible {
+  border-radius: var(--radius-control-xs);
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-disclosure,
+  .helpra-disclosure.is-open {
+    transition: none;
+  }
+}

@@ -1,0 +1,31 @@
+.helpra-selection-motion {
+  border-radius: inherit;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+:is(.helpra-tabs__tab, [data-selection-track] > *) > .helpra-selection-motion {
+  background: var(--segmented-selected-bg, var(--window));
+}
+
+.helpra-visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-selection-motion {
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

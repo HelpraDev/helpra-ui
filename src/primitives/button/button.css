@@ -1,0 +1,125 @@
+:where(:root, [data-theme="light"], [data-theme="dark"]) {
+  --helpra-button-bg: var(--card-in);
+}
+
+.helpra-button {
+  align-items: center;
+  border: 0;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-action);
+  gap: var(--space-2);
+  justify-content: center;
+  line-height: 1.2;
+  min-height: 40px;
+  padding: 0 14px;
+  text-transform: none;
+  transition: background var(--motion-fast), background-color var(--motion-fast), color var(--motion-fast), filter var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.helpra-button--sm {
+  border-radius: var(--radius-control-sm);
+  font-size: var(--font-size-label);
+  min-height: 34px;
+  padding: 0 10px;
+}
+
+.helpra-button--md {
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body);
+  min-height: 40px;
+  padding: 0 14px;
+}
+
+.helpra-button--lg {
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-body-large);
+  min-height: 46px;
+  padding: 0 18px;
+}
+
+.helpra-button--primary {
+  background: var(--works-primary-bg);
+  box-shadow: var(--shadow-lift);
+  color: var(--works-primary-ink);
+}
+
+.helpra-button--secondary {
+  background-color: var(--helpra-button-bg, var(--card-in));
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+}
+
+.helpra-button--danger {
+  background: var(--danger-button-bg);
+  box-shadow: var(--shadow-lift);
+  color: var(--danger-button-ink);
+}
+
+.helpra-button--ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.helpra-button--primary:focus-visible,
+.helpra-button--secondary:focus-visible,
+.helpra-button--danger:focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-button--ghost:focus-visible {
+  box-shadow: 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-button--primary:not(:disabled):hover:not(:active) {
+  background-image: linear-gradient(var(--button-primary-hover-overlay), var(--button-primary-hover-overlay));
+}
+
+.helpra-button--secondary:not(:disabled):hover:not(:active) {
+  background-color: var(
+    --helpra-button-hover-bg,
+    color-mix(in srgb, var(--logo-copper) 15%, var(--helpra-button-bg, var(--card-in)))
+  );
+  background-image: none;
+}
+
+.helpra-button--danger:not(:disabled):hover:not(:active) {
+  background-image: linear-gradient(var(--button-hover-overlay), var(--button-hover-overlay));
+}
+
+.helpra-button:not(:disabled):active {
+  background-image: linear-gradient(var(--button-active-overlay), var(--button-active-overlay));
+}
+
+.helpra-button--ghost:not(:disabled):hover {
+  background-color: var(--selectable-row-hover-bg);
+  color: var(--ink);
+}
+
+.helpra-button:disabled {
+  background: var(--disabled-bg);
+  background-image: none;
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .helpra-button--sm {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-button {
+    transition: none;
+  }
+}

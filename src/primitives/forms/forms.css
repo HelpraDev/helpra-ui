@@ -1,0 +1,321 @@
+:where(:root, [data-theme="light"], [data-theme="dark"]) {
+  --helpra-select-bg: var(--card-in);
+}
+
+.helpra-field {
+  align-content: start;
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.helpra-field__label {
+  color: var(--ink);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-label);
+  line-height: var(--line-height-compact);
+}
+
+.helpra-field__description,
+.helpra-field__error {
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-body);
+}
+
+.helpra-field__description {
+  color: var(--text-muted);
+}
+
+.helpra-field__error {
+  color: var(--text-error-card);
+}
+
+.helpra-field__message {
+  display: block;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-body);
+  min-height: calc(1em * var(--line-height-body));
+}
+
+.helpra-input,
+.helpra-select__control {
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  min-height: 38px;
+  min-width: 0;
+  outline: none;
+  padding: 0 11px;
+  text-overflow: ellipsis;
+  transition: background-color var(--motion-fast), box-shadow var(--motion-fast), color var(--motion-fast), outline-color var(--motion-fast);
+  width: 100%;
+}
+
+.helpra-input {
+  background: var(--helpra-input-bg, var(--input));
+  box-shadow: none;
+}
+
+.helpra-textarea {
+  line-height: 1.36;
+  min-height: 88px;
+  padding-block: 9px;
+  resize: vertical;
+}
+
+.helpra-input::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.helpra-input:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--field-focus-ring);
+  outline-offset: -1px;
+}
+
+.helpra-input:disabled {
+  background: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-input.is-invalid,
+.helpra-input[aria-invalid="true"] {
+  background: color-mix(in srgb, var(--red) 12%, var(--helpra-input-bg, var(--input)));
+}
+
+.helpra-select {
+  display: grid;
+  min-width: 0;
+  position: relative;
+}
+
+.helpra-select__control {
+  appearance: none;
+  background-color: var(--helpra-select-bg, var(--card-in));
+  box-shadow: var(--shadow-lift);
+  cursor: pointer;
+  padding-right: 34px;
+}
+
+.helpra-select__control:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--logo-copper) 15%, var(--helpra-select-bg, var(--card-in)));
+}
+
+.helpra-select__control:focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--field-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .helpra-input,
+  .helpra-select__control {
+    border: 1px solid CanvasText;
+  }
+
+  .helpra-input:focus-visible,
+  .helpra-select__control:focus-visible {
+    outline: 1px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+.helpra-select__control.is-invalid,
+.helpra-select__control[aria-invalid="true"] {
+  background-color: color-mix(in srgb, var(--red) 12%, var(--helpra-select-bg, var(--card-in)));
+}
+
+.helpra-select__control.is-invalid:hover:not(:disabled),
+.helpra-select__control[aria-invalid="true"]:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--red) 18%, var(--helpra-select-bg, var(--card-in)));
+}
+
+.helpra-select__control:disabled {
+  background-color: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-select__icon {
+  color: var(--logo-copper);
+  pointer-events: none;
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.helpra-select__control:disabled + .helpra-select__icon {
+  color: var(--disabled-ink);
+}
+
+.helpra-input-group {
+  display: grid;
+  min-width: 0;
+  position: relative;
+}
+
+.helpra-input-group > .helpra-input {
+  padding-right: 38px;
+}
+
+.helpra-input-group__end {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* SearchField */
+.helpra-search-field {
+  align-items: center;
+  display: grid;
+  min-width: 0;
+  position: relative;
+}
+
+.helpra-search-field__icon {
+  color: var(--text-muted);
+  left: 10px;
+  pointer-events: none;
+  position: absolute;
+}
+
+.helpra-search-field__input {
+  padding-left: 32px;
+  padding-right: 30px;
+}
+
+.helpra-search-field__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.helpra-search-field__clear {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 24px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 6px;
+  width: 24px;
+}
+
+.helpra-search-field__clear:hover {
+  color: var(--ink);
+}
+
+.helpra-search-field__clear:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+/* Switch */
+.helpra-switch-field {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.helpra-switch-field__copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.helpra-switch-field__label {
+  color: var(--ink);
+  cursor: pointer;
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.helpra-switch-field__description {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  line-height: 1.4;
+}
+
+.helpra-switch {
+  appearance: none;
+  background: var(--switch-track-off-bg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+  box-sizing: border-box;
+  cursor: pointer;
+  flex: none;
+  height: 22px;
+  padding: 0;
+  position: relative;
+  transition: background-color var(--motion-fast);
+  width: 38px;
+}
+
+.helpra-switch::after {
+  background: white;
+  border-radius: 50%;
+  box-shadow: var(--shadow-lift);
+  content: "";
+  height: 16px;
+  inset: 3px auto auto 3px;
+  position: absolute;
+  transform: translateX(0);
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  width: 16px;
+}
+
+.helpra-switch[aria-checked="true"] {
+  background: var(--logo-copper);
+}
+
+.helpra-switch[aria-checked="true"]::after {
+  transform: translateX(16px);
+}
+
+.helpra-switch:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-width: 760px) {
+  .helpra-input,
+  .helpra-select__control {
+    font-size: 16px;
+  }
+
+  .helpra-field__label,
+  .helpra-field__description,
+  .helpra-field__error,
+  .helpra-field__message {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-input,
+  .helpra-select__control,
+  .helpra-switch,
+  .helpra-switch::after {
+    transition: none;
+  }
+}

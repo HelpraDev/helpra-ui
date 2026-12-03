@@ -1,0 +1,124 @@
+/* Canonical SegmentedControl: --segmented-track-bg track, lifted active segment with delta >= 22, zero borders. */
+.helpra-segmented {
+  align-items: center;
+  background: var(--segmented-track-bg);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  width: fit-content;
+}
+
+.helpra-segmented__item {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-tab);
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-weight: 600;
+  gap: 6px;
+  justify-content: center;
+  line-height: 1.2;
+  min-width: 0;
+  position: relative;
+  transition: background-color var(--motion-fast), color var(--motion-fast), box-shadow var(--motion-fast);
+  white-space: nowrap;
+}
+
+.helpra-segmented--sm .helpra-segmented__item {
+  font-size: var(--font-size-label);
+  min-height: 26px;
+  padding: 0 9px;
+}
+
+.helpra-segmented--md .helpra-segmented__item {
+  font-size: var(--font-size-body);
+  min-height: 30px;
+  padding: 0 11px;
+}
+
+.helpra-segmented__item:hover:not(:disabled):not(.is-active) {
+  color: var(--ink);
+}
+
+.helpra-segmented__item.is-active {
+  background: var(--segmented-selected-bg);
+  border: 0;
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+}
+
+.helpra-segmented__item:focus-visible {
+  box-shadow: 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-segmented__item.is-active:focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-segmented__item:disabled {
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-segmented__icon {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+}
+
+.helpra-segmented__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.helpra-segmented__count {
+  color: var(--text-muted);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+  font-weight: 640;
+}
+
+.helpra-segmented__item.is-active .helpra-segmented__count {
+  color: var(--ink);
+}
+
+@media (forced-colors: active) {
+  .helpra-segmented {
+    border: 1px solid CanvasText;
+  }
+
+  .helpra-segmented__item.is-active,
+  .helpra-segmented__item[aria-checked="true"] {
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .helpra-segmented__item.is-active .helpra-segmented__count,
+  .helpra-segmented__item[aria-checked="true"] .helpra-segmented__count {
+    color: HighlightText;
+  }
+
+  .helpra-segmented__item:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-segmented__item {
+    transition: none;
+  }
+}

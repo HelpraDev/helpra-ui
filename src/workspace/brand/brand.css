@@ -1,0 +1,115 @@
+.helpra-logo {
+  align-items: center;
+  color: var(--ink);
+  display: inline-flex;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 760;
+  gap: 8px;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.helpra-logo--compact .helpra-logo__word {
+  display: none;
+}
+
+.helpra-logo__mark {
+  color: var(--logo-copper);
+  display: block;
+  flex: none;
+  height: 20px;
+  width: 25px;
+}
+
+/* Mascot */
+.helpra-mascot {
+  color: var(--mascot);
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+.helpra-mascot__eye {
+  fill: var(--mascot-eye);
+}
+
+.helpra-mascot--sleeping {
+  opacity: 0.45;
+}
+
+.helpra-mascot--flap .helpra-mascot__wing {
+  animation: helpra-mascot-flap-l 1.2s ease-in-out infinite;
+}
+
+.helpra-mascot--flap .helpra-mascot__wing--r {
+  animation: helpra-mascot-flap-r 1.2s ease-in-out infinite;
+}
+
+@keyframes helpra-mascot-flap-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-7deg); }
+}
+
+@keyframes helpra-mascot-flap-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(7deg); }
+}
+
+.helpra-mascot-avatar {
+  align-items: center;
+  background: var(--panel-strong);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-lift);
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  transition: background-color var(--motion-base);
+}
+
+.helpra-mascot-avatar.is-thinking {
+  background-color: color-mix(in srgb, var(--logo-copper) 12%, var(--panel-strong));
+}
+
+.helpra-thinking {
+  align-items: center;
+  color: var(--text-muted);
+  display: inline-flex;
+  font-size: var(--font-size-body);
+  gap: 8px;
+}
+
+/* Profile Avatar (always circular per canon) */
+.helpra-profile-avatar {
+  align-items: center;
+  background: var(--profile-avatar-bg);
+  border-radius: 50%;
+  color: var(--profile-avatar-ink);
+  display: inline-flex;
+  flex: none;
+  font-size: 12px;
+  font-weight: 700;
+  height: 32px;
+  justify-content: center;
+  line-height: 1;
+  user-select: none;
+  width: 32px;
+}
+
+.helpra-profile-avatar--sm {
+  font-size: 11px;
+  height: 26px;
+  width: 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-mascot--flap .helpra-mascot__wing,
+  .helpra-mascot--flap .helpra-mascot__wing--r {
+    animation: none;
+  }
+
+  .helpra-mascot-avatar {
+    transition: none;
+  }
+}

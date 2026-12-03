@@ -1,0 +1,86 @@
+.helpra-panel {
+  --helpra-attachment-bg: var(--card-in);
+  --helpra-attachment-control-bg: var(--card-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  --helpra-table-card-bg: var(--card-in);
+  --helpra-table-card-control-bg: var(--card-bg);
+  background: var(--card-bg);
+  border: 0;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-lift);
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.helpra-section-heading {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.helpra-section-heading__title {
+  color: var(--ink);
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  line-height: var(--line-height-compact);
+  margin: 0;
+}
+
+.helpra-section-heading__description {
+  color: var(--text-muted);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  margin: var(--space-1) 0 0;
+}
+
+.helpra-metric-grid {
+  display: grid;
+  gap: var(--gap-card);
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  margin: 0;
+}
+
+.helpra-metric {
+  --helpra-attachment-bg: var(--card-bg);
+  --helpra-attachment-control-bg: var(--card-in);
+  --helpra-button-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+  background: var(--card-in);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-lift);
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 12px 14px;
+}
+
+.helpra-metric__label {
+  color: var(--text-muted);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.helpra-metric__value {
+  color: var(--ink);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 760;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.helpra-metric__detail {
+  color: var(--text-muted);
+  font-size: var(--font-size-caption);
+  line-height: 1.35;
+  margin: 0;
+}

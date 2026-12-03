@@ -1,0 +1,86 @@
+.helpra-status-ring { flex: none; color: var(--text-muted); vertical-align: middle; }
+.helpra-status-ring[data-status="needs_you"], .helpra-status-ring[data-status="waiting"] { color: var(--amber); }
+.helpra-status-ring[data-status="blocked"] { color: var(--text-error); }
+.helpra-status-ring[data-status="running"] { color: var(--ink); }
+.helpra-status-ring__mark { stroke: var(--window); stroke-width: 2.6; }
+.helpra-status-ring__clock { display: none; }
+.helpra-status-ring__track { stroke: var(--line); stroke-width: 2.6; }
+.helpra-status-ring__arc {
+  transform-origin: center;
+  animation: helpra-status-ring-turn 1s linear infinite;
+  stroke-width: 2.6;
+}
+@keyframes helpra-status-ring-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .helpra-status-ring__arc { animation: none; } }
+@media (forced-colors: active) {
+  .helpra-status-ring { forced-color-adjust: none; color: CanvasText; }
+  .helpra-status-ring[data-status] { color: CanvasText; }
+  .helpra-status-ring__mark { stroke: Canvas; }
+  .helpra-status-ring__clock { display: block; }
+  .helpra-status-ring__track { stroke: GrayText; }
+}
+
+.helpra-plan {
+  --helpra-attachment-bg: var(--card-bg);
+  --helpra-attachment-control-bg: var(--card-in);
+  --helpra-button-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: var(--card-in);
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  color: var(--ink);
+}
+.helpra-composer:has(> .helpra-composer__chips > .helpra-plan:only-child),
+.helpra-composer-wrap:has(> .helpra-composer__chips > .helpra-plan:only-child) { gap: 0; }
+.helpra-composer__chips:has(> .helpra-plan:only-child) + :is(.helpra-composer__surface,.helpra-composer-shell) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+.helpra-plan__summary > strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.helpra-plan__summary > span { margin-inline-start: auto; }
+.helpra-plan__summary > svg:last-child { margin-inline-start: 0; }
+.helpra-plan small { color: var(--text-muted); }
+.helpra-plan__body { max-height: min(36vh, 208px); overflow: auto; border-top: 1px solid var(--line); }
+.helpra-plan__rows { margin: 0; padding: 0 10px 6px; list-style: none; }
+.helpra-plan__rows .helpra-plan__rows { padding: 0 0 0 22px; }
+.helpra-plan__rows li { position: relative; }
+.helpra-plan__rows .helpra-plan__rows > li::before {
+  position: absolute;
+  inset: 0 auto 0 -11px;
+  border-inline-start: 1px solid var(--line);
+  content: "";
+}
+.helpra-plan__rows .helpra-plan__rows > li:last-child::before { height: 17px; }
+.helpra-plan__rows .helpra-plan__rows > li::after {
+  content: ""; position: absolute; inset: 17px auto auto -11px; width: 9px; border-top: 1px solid var(--line);
+}
+.helpra-plan__row { display: flex; align-items: center; gap: 10px; min-height: 34px; font-size: 13.5px; }
+.helpra-plan__row small { margin-inline-start: auto; }
+.helpra-plan__title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.helpra-plan__row[data-status="done"] .helpra-plan__title { color: var(--text-muted); text-decoration: line-through; }
+.helpra-plan__row[data-status="cancelled"] .helpra-plan__title { color: var(--text-muted); }
+.helpra-plan__row[data-status="running"] .helpra-plan__title { font-weight: 600; }
+
+.helpra-task-queue {
+  --helpra-attachment-bg: var(--composer-attachment-bg);
+  --helpra-attachment-control-bg: var(--panel-strong);
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  --helpra-table-card-bg: var(--composer-attachment-bg);
+  --helpra-table-card-control-bg: var(--panel-strong);
+  box-sizing: border-box;
+  width: min(100%, 324px);
+  padding: 8px;
+  border-radius: var(--radius-window);
+  background: var(--panel-strong);
+}
+.helpra-task-queue > details + details, .helpra-waiting-list > li + li { border-top: 1px solid var(--line); }
+.helpra-task-queue .helpra-row-card { --helpra-attachment-bg: inherit; --helpra-attachment-control-bg: inherit; --helpra-button-bg: inherit; --helpra-select-bg: inherit; --helpra-table-card-bg: inherit; --helpra-table-card-control-bg: inherit; width: 100%; background: transparent; box-shadow: none; }
+.helpra-task-queue__soft { padding-inline-start: 8px; }
+.helpra-task-queue__soft small { color: var(--text-muted); }
+.helpra-waiting-list { margin: 0; padding: 0; list-style: none; }
+.helpra-waiting-list__answer:not([hidden]) {
+  display: grid; gap: 8px; padding: 4px 12px 12px; color: var(--ink); font-size: 13px;
+}

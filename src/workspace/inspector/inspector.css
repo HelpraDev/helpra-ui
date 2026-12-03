@@ -1,0 +1,260 @@
+.helpra-object-info-panel {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  --helpra-table-card-bg: var(--card-bg);
+  --helpra-table-card-control-bg: var(--card-in);
+  background: var(--window);
+  border-left: 1px solid var(--hairline);
+  color: var(--ink);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-height: 0;
+  width: var(--helpra-info-panel-width, 340px);
+}
+
+.helpra-object-info-panel__head {
+  align-items: center;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  min-height: var(--works-window-header-height);
+  padding: 0 14px 0 20px;
+}
+
+.helpra-object-info-panel__head h2 {
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 640;
+  margin: 0;
+}
+
+.helpra-object-info-panel__body {
+  display: grid;
+  gap: 18px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+.helpra-object-header-tools {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.helpra-object-header-tool {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 30px;
+  justify-content: center;
+  min-width: 30px;
+  padding: 0 6px;
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+
+.helpra-object-header-tool:hover {
+  background: var(--selectable-hover-bg);
+  color: var(--ink);
+}
+
+.helpra-object-header-tool.is-active {
+  background: var(--selectable-selected-bg);
+  color: var(--ink);
+}
+
+.helpra-object-header-tool:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* WindowBarSliceMenu */
+.helpra-slice-menu {
+  display: inline-flex;
+  position: relative;
+}
+
+.helpra-slice-menu__heading {
+  margin: 0;
+}
+
+.helpra-slice-menu__trigger {
+  align-items: center;
+  background-color: var(--helpra-select-bg, var(--card-in));
+  border: 0;
+  border-radius: var(--radius-control-sm);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 10px;
+  transition: background-color var(--motion-fast), box-shadow var(--motion-fast), color var(--motion-fast);
+}
+
+.helpra-slice-menu__trigger:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--logo-copper) 15%, var(--helpra-select-bg, var(--card-in)));
+}
+
+.helpra-slice-menu__trigger:focus-visible {
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--field-focus-ring);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.helpra-slice-menu__trigger:disabled {
+  background-color: var(--disabled-bg);
+  box-shadow: none;
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-slice-menu__icon {
+  align-items: center;
+  color: var(--window-title-icon);
+  display: inline-flex;
+}
+
+.helpra-slice-menu__sep,
+.helpra-slice-menu__active,
+.helpra-slice-menu__chevron {
+  color: var(--text-muted);
+}
+
+.helpra-slice-menu__popup:not(.helpra-anchored-overlay) {
+  left: 0;
+}
+
+.helpra-slice-menu__count {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* CompactRailControls & WorkspaceRailHeader */
+.helpra-compact-rail-controls {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.helpra-compact-rail-search {
+  align-items: center;
+  background: var(--compact-rail-search-bg);
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  display: inline-flex;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-height: 34px;
+  min-width: 0;
+  padding: 0 10px;
+}
+
+.helpra-compact-rail-search input {
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  flex: 1 1 auto;
+  font: inherit;
+  font-size: var(--font-size-body);
+  min-width: 0;
+  outline: none;
+}
+
+.helpra-compact-rail-search:focus-within {
+  outline: 1px solid var(--field-focus-ring);
+  outline-offset: -1px;
+}
+
+@media (forced-colors: active) {
+  .helpra-compact-rail-search:focus-within {
+    outline-color: Highlight;
+  }
+}
+
+.helpra-compact-rail-controls__actions {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+.helpra-rail-header {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  min-height: 36px;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.helpra-rail-header__title-line,
+.helpra-rail-header__title-group,
+.helpra-rail-header__actions {
+  align-items: center;
+  display: flex;
+  min-width: 0;
+}
+
+.helpra-rail-header__title-line {
+  flex: 1 1 auto;
+  gap: 6px;
+}
+
+.helpra-rail-header__title-group {
+  gap: 8px;
+}
+
+.helpra-rail-header h2 {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 760;
+  line-height: 1.25;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-rail-header__count {
+  align-items: center;
+  background: var(--segmented-track-bg);
+  border-radius: var(--radius-detail);
+  color: var(--ink);
+  display: inline-flex;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 660;
+  height: 22px;
+  justify-content: center;
+  min-width: 22px;
+  padding: 0 6px;
+}
+
+.helpra-rail-header__actions {
+  flex: none;
+  gap: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-object-header-tool,
+  .helpra-slice-menu__trigger {
+    transition: none;
+  }
+}

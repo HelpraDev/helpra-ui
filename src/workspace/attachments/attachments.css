@@ -1,0 +1,227 @@
+:where(:root, [data-theme="light"], [data-theme="dark"]) {
+  --helpra-attachment-bg: var(--panel-strong);
+  --helpra-attachment-control-bg: var(--composer-attachment-bg);
+}
+
+/* FileAttachmentCard: hug-content sizing per canon, inherits nearest surface role */
+.helpra-file-card {
+  --helpra-button-bg: var(--helpra-attachment-control-bg, var(--composer-attachment-bg));
+  --helpra-select-bg: var(--helpra-attachment-control-bg, var(--composer-attachment-bg));
+  align-items: center;
+  align-self: flex-start;
+  background: var(--helpra-attachment-bg, var(--panel-strong));
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-lift);
+  box-sizing: border-box;
+  display: flex;
+  gap: 10px;
+  justify-self: start;
+  max-width: min(420px, 100%);
+  min-width: 0;
+  padding: 10px 16px 10px 14px;
+  width: fit-content;
+}
+
+.helpra-file-card__icon {
+  align-items: center;
+  color: var(--text-copper);
+  display: inline-flex;
+  flex: none;
+}
+
+.helpra-file-card.is-done .helpra-file-card__icon {
+  color: var(--text-success);
+}
+
+.helpra-file-card.is-failed .helpra-file-card__icon {
+  color: var(--text-error);
+}
+
+.helpra-file-card.is-queued .helpra-file-card__icon,
+.helpra-file-card.is-skipped .helpra-file-card__icon {
+  color: var(--text-muted);
+}
+
+.helpra-file-card__main {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.helpra-file-card__name {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.helpra-file-card__meta {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.helpra-file-card__progress {
+  appearance: none;
+  background: color-mix(in srgb, var(--logo-copper) 15%, transparent);
+  border: 0;
+  border-radius: var(--radius-pill);
+  display: block;
+  height: 3px;
+  margin-top: 4px;
+  overflow: clip;
+  width: 100%;
+}
+
+.helpra-file-card__progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.helpra-file-card__progress::-webkit-progress-value {
+  background: var(--logo-copper);
+}
+
+.helpra-file-card__progress::-moz-progress-bar {
+  background: var(--logo-copper);
+}
+
+.helpra-file-card__action {
+  align-items: center;
+  display: inline-flex;
+  flex: none;
+}
+
+/* EntityAttachmentCard */
+.helpra-entity-card-wrap {
+  display: inline-grid;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  position: relative;
+}
+
+.helpra-entity-card {
+  --helpra-button-bg: var(--panel-strong);
+  --helpra-select-bg: var(--panel-strong);
+  align-items: center;
+  background: var(--composer-attachment-bg);
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  display: grid;
+  font: inherit;
+  gap: 10px;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  max-width: min(420px, 100%);
+  min-width: 0;
+  padding: 8px 12px;
+  text-align: left;
+  text-decoration: none;
+  transition: background var(--motion-fast);
+}
+
+.helpra-entity-card.has-remove {
+  padding-right: 34px;
+}
+
+.helpra-entity-card.is-actionable {
+  cursor: pointer;
+}
+
+.helpra-entity-card.is-actionable:hover {
+  background: var(--selectable-hover-bg);
+}
+
+.helpra-entity-card:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.helpra-entity-card.is-denied {
+  opacity: 0.78;
+}
+
+.helpra-entity-card__icon {
+  align-items: center;
+  color: var(--text-copper);
+  display: inline-flex;
+  justify-content: center;
+}
+
+.helpra-entity-card__content {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.helpra-entity-card__kind {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.helpra-entity-card__title {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 620;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-entity-card__subtitle {
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-entity-card__meta {
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  gap: 6px;
+}
+
+.helpra-entity-card__external {
+  color: var(--text-muted);
+  flex: none;
+}
+
+.helpra-entity-card__remove {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  height: 26px;
+  justify-content: center;
+  padding: 0;
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 26px;
+}
+
+.helpra-entity-card__remove:hover {
+  color: var(--ink);
+}
+
+.helpra-entity-card__remove:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-entity-card {
+    transition: none;
+  }
+}

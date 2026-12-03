@@ -1,0 +1,145 @@
+/*
+ * Selectable: zero selection border at rest (no-selection-border invariant).
+ * Selection is communicated via --selectable-selected-bg + --shadow-lift.
+ * Focus ring (--selectable-focus-ring) appears strictly on :focus-visible.
+ */
+.helpra-selectable-card {
+  --helpra-button-bg: var(--card-in);
+  --helpra-select-bg: var(--card-in);
+  background: var(--card-bg);
+  border: 0;
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+  transition: background var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.helpra-selectable-card:hover:not(:disabled):not([aria-disabled="true"]):not(.is-disabled):not(.is-selected):not(.is-active):not([aria-selected="true"]):not([aria-current="true"]):not([aria-pressed="true"]):not([data-selected="true"]) {
+  background: var(--selectable-hover-bg);
+  border: 0;
+  outline: none;
+}
+
+.helpra-selectable-card:is(.is-selected, .is-active, [aria-selected="true"], [aria-current="true"], [aria-pressed="true"], [data-selected="true"]) {
+  background: var(--selectable-selected-bg);
+  border: 0;
+  box-shadow: var(--shadow-lift);
+  outline: none;
+}
+
+.helpra-selectable-card:focus-visible,
+.helpra-selectable-card:has(> input:focus-visible) {
+  border: 0;
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--selectable-focus-ring);
+  outline: none;
+}
+
+.helpra-choice-card {
+  --helpra-button-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  background-color: var(--helpra-choice-card-bg, var(--card-in));
+  border: 0;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+  transition: background-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.helpra-choice-card:hover:not(:disabled):not([aria-disabled="true"]):not(.is-disabled):not(.is-selected):not([aria-checked="true"]):not([aria-selected="true"]):not([aria-pressed="true"]):not([data-selected="true"]) {
+  background-color: color-mix(in srgb, var(--logo-copper) 22%, var(--helpra-choice-card-bg, var(--card-in)));
+  border: 0;
+  outline: none;
+}
+
+.helpra-choice-card:is(.is-selected, [aria-checked="true"], [aria-selected="true"], [aria-pressed="true"], [data-selected="true"]) {
+  background: var(--selectable-selected-bg);
+  border: 0;
+  box-shadow: var(--shadow-lift);
+  outline: none;
+}
+
+.helpra-choice-card:focus-visible,
+.helpra-choice-card:has(> input:focus-visible) {
+  border: 0;
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--selectable-focus-ring);
+  outline: none;
+}
+
+.helpra-selectable-block {
+  border: 0;
+  border-radius: var(--radius-block);
+  color: var(--ink);
+  outline: none;
+  transition: background var(--motion-fast), box-shadow var(--motion-fast);
+}
+
+.helpra-selectable-block:hover:not(:disabled):not([aria-disabled="true"]):not(.is-disabled):not(.is-selected):not([aria-selected="true"]):not([aria-current="true"]):not([data-selected="true"]) {
+  background: var(--selectable-hover-bg);
+  border: 0;
+  outline: none;
+}
+
+.helpra-selectable-block:is(.is-selected, [aria-selected="true"], [aria-current="true"], [data-selected="true"]) {
+  background: var(--selectable-selected-bg);
+  border: 0;
+  box-shadow: var(--shadow-lift);
+  outline: none;
+}
+
+.helpra-selectable-block:focus-visible {
+  border: 0;
+  box-shadow: var(--shadow-lift), 0 0 0 1px var(--selectable-focus-ring);
+  outline: none;
+}
+
+.helpra-selectable.is-disabled,
+.helpra-selectable:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.helpra-radio-dot {
+  align-self: center;
+  background-color: transparent;
+  block-size: 12px;
+  border: 1px solid var(--text-muted);
+  border-radius: var(--radius-pill);
+  box-sizing: border-box;
+  flex: none;
+  inline-size: 12px;
+}
+
+.helpra-selectable[aria-checked="true"] .helpra-radio-dot {
+  background-color: var(--selectable-indicator-accent);
+  border-color: var(--selectable-indicator-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .helpra-selectable-card,
+  .helpra-choice-card,
+  .helpra-selectable-block {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .helpra-selectable-card:is(.is-selected, .is-active, [aria-selected="true"], [aria-checked="true"], [aria-current="true"], [aria-pressed="true"], [data-selected="true"]),
+  .helpra-choice-card:is(.is-selected, [aria-checked="true"], [aria-selected="true"], [aria-pressed="true"], [data-selected="true"]),
+  .helpra-selectable-block:is(.is-selected, [aria-selected="true"], [aria-current="true"], [data-selected="true"]) {
+    background-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .helpra-selectable-card:focus-visible,
+  .helpra-choice-card:focus-visible,
+  .helpra-selectable-block:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

@@ -1,0 +1,194 @@
+/*
+ * SetupWindowCard surface roles, 3-level nested Card alternation, and legacy 49d05b9 baseline preservation.
+ * Imported after surface-roles.css so explicit SetupWindowCard surfaces beat outer Card/Panel/Modal nesting.
+ */
+
+/* Legacy SetupWindowCard baseline (no `surface` prop): exact 49d05b9 computed colors across all depths */
+.helpra-setup__window:not([data-surface]) {
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-choice-card-bg: var(--card-in);
+  --helpra-input-bg: var(--input);
+  --helpra-notice-bg: var(--card-bg);
+  --helpra-select-bg: var(--composer-attachment-bg);
+}
+
+.helpra-setup__window:not([data-surface]) .helpra-input {
+  --helpra-input-bg: var(--input);
+}
+
+.helpra-setup__window:not([data-surface]) .helpra-notice {
+  --helpra-notice-bg: var(--card-bg);
+}
+
+.helpra-setup__window:not([data-surface]) .helpra-checkbox__box {
+  --helpra-checkbox-bg: var(--switch-off-bg);
+}
+
+/* Explicit surface="panel-strong" (specificity 0,3,0 wins even when nested inside outer Card/Panel/Modal) */
+.helpra-setup__window--panel-strong,
+.helpra-card.helpra-setup__window.helpra-setup__window--panel-strong {
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-card-bg: var(--composer-attachment-bg);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-chip-bg: var(--composer-attachment-bg);
+  --helpra-choice-card-bg: var(--composer-attachment-bg);
+  --helpra-floating-control-bg: var(--panel-strong);
+  --helpra-floating-panel-bg: var(--panel);
+  --helpra-floating-panel-control-bg: var(--card-in);
+  --helpra-floating-strong-bg: var(--composer-attachment-bg);
+  --helpra-input-bg: var(--composer-attachment-bg);
+  --helpra-notice-bg: var(--panel);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Explicit surface="panel-strong" -> nested Card levels 1, 2, 3+ */
+.helpra-setup__window--panel-strong .helpra-card:not(.helpra-card--flat) {
+  --helpra-button-bg: var(--panel-strong);
+  --helpra-card-bg: var(--panel-strong);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-chip-bg: var(--panel-strong);
+  --helpra-choice-card-bg: var(--panel-strong);
+  --helpra-floating-control-bg: var(--composer-attachment-bg);
+  --helpra-floating-panel-bg: var(--panel-strong);
+  --helpra-floating-panel-control-bg: var(--composer-attachment-bg);
+  --helpra-floating-strong-bg: var(--panel-strong);
+  --helpra-input-bg: var(--panel-strong);
+  --helpra-notice-bg: var(--panel-strong);
+  --helpra-select-bg: var(--panel-strong);
+  background: var(--composer-attachment-bg);
+  box-shadow: var(--shadow-lift);
+}
+
+.helpra-setup__window--panel-strong
+  :where(.helpra-card:not(.helpra-card--flat))
+  .helpra-card:not(.helpra-card--flat) {
+  --helpra-button-bg: var(--composer-attachment-bg);
+  --helpra-card-bg: var(--composer-attachment-bg);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-chip-bg: var(--composer-attachment-bg);
+  --helpra-choice-card-bg: var(--composer-attachment-bg);
+  --helpra-floating-control-bg: var(--panel-strong);
+  --helpra-floating-panel-bg: var(--panel);
+  --helpra-floating-panel-control-bg: var(--card-in);
+  --helpra-floating-strong-bg: var(--composer-attachment-bg);
+  --helpra-input-bg: var(--composer-attachment-bg);
+  --helpra-notice-bg: var(--panel);
+  --helpra-select-bg: var(--composer-attachment-bg);
+  background: var(--panel-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.helpra-setup__window--panel-strong
+  :where(.helpra-card:not(.helpra-card--flat))
+  :where(.helpra-card:not(.helpra-card--flat))
+  .helpra-card:not(.helpra-card--flat) {
+  --helpra-button-bg: var(--panel-strong);
+  --helpra-card-bg: var(--panel-strong);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-chip-bg: var(--panel-strong);
+  --helpra-choice-card-bg: var(--panel-strong);
+  --helpra-floating-control-bg: var(--composer-attachment-bg);
+  --helpra-floating-panel-bg: var(--panel-strong);
+  --helpra-floating-panel-control-bg: var(--composer-attachment-bg);
+  --helpra-floating-strong-bg: var(--panel-strong);
+  --helpra-input-bg: var(--panel-strong);
+  --helpra-notice-bg: var(--panel-strong);
+  --helpra-select-bg: var(--panel-strong);
+  background: var(--composer-attachment-bg);
+  box-shadow: none;
+}
+
+/* Explicit surface="panel" (specificity 0,3,0 wins even when nested inside outer Card/Panel/Modal) */
+.helpra-setup__window--panel,
+.helpra-card.helpra-setup__window.helpra-setup__window--panel {
+  --helpra-button-bg: var(--card-in);
+  --helpra-card-bg: var(--card-in);
+  --helpra-checkbox-bg: var(--card-bg);
+  --helpra-chip-bg: var(--panel-strong);
+  --helpra-choice-card-bg: var(--card-bg);
+  --helpra-floating-control-bg: var(--card-bg);
+  --helpra-floating-panel-bg: var(--panel-strong);
+  --helpra-floating-panel-control-bg: var(--composer-attachment-bg);
+  --helpra-floating-strong-bg: var(--card-in);
+  --helpra-input-bg: var(--input);
+  --helpra-notice-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-in);
+  background: var(--panel);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Explicit surface="panel" -> nested Card levels 1, 2, 3+ */
+.helpra-setup__window--panel .helpra-card:not(.helpra-card--flat) {
+  --helpra-button-bg: var(--card-bg);
+  --helpra-card-bg: var(--card-bg);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-chip-bg: var(--card-bg);
+  --helpra-choice-card-bg: var(--card-bg);
+  --helpra-floating-control-bg: var(--card-in);
+  --helpra-floating-panel-bg: var(--panel);
+  --helpra-floating-panel-control-bg: var(--card-in);
+  --helpra-floating-strong-bg: var(--card-bg);
+  --helpra-input-bg: var(--card-bg);
+  --helpra-notice-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  background: var(--card-in);
+  box-shadow: var(--shadow-lift);
+}
+
+.helpra-setup__window--panel
+  :where(.helpra-card:not(.helpra-card--flat))
+  .helpra-card:not(.helpra-card--flat) {
+  --helpra-button-bg: var(--card-in);
+  --helpra-card-bg: var(--card-in);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-chip-bg: var(--card-in);
+  --helpra-choice-card-bg: var(--card-in);
+  --helpra-floating-control-bg: var(--card-bg);
+  --helpra-floating-panel-bg: var(--panel);
+  --helpra-floating-panel-control-bg: var(--card-in);
+  --helpra-floating-strong-bg: var(--card-in);
+  --helpra-input-bg: var(--card-in);
+  --helpra-notice-bg: var(--panel);
+  --helpra-select-bg: var(--card-in);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-lift);
+}
+
+.helpra-setup__window--panel
+  :where(.helpra-card:not(.helpra-card--flat))
+  :where(.helpra-card:not(.helpra-card--flat))
+  .helpra-card:not(.helpra-card--flat) {
+  --helpra-button-bg: var(--card-bg);
+  --helpra-card-bg: var(--card-bg);
+  --helpra-checkbox-bg: var(--switch-off-bg);
+  --helpra-chip-bg: var(--card-bg);
+  --helpra-choice-card-bg: var(--card-bg);
+  --helpra-floating-control-bg: var(--card-in);
+  --helpra-floating-panel-bg: var(--panel);
+  --helpra-floating-panel-control-bg: var(--card-in);
+  --helpra-floating-strong-bg: var(--card-bg);
+  --helpra-input-bg: var(--card-bg);
+  --helpra-notice-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  background: var(--card-in);
+  box-shadow: none;
+}
+
+/* Transparent flat cards inherit parent surface roles unchanged */
+.helpra-card--flat {
+  --helpra-button-bg: inherit;
+  --helpra-card-bg: inherit;
+  --helpra-checkbox-bg: inherit;
+  --helpra-chip-bg: inherit;
+  --helpra-choice-card-bg: inherit;
+  --helpra-floating-control-bg: inherit;
+  --helpra-floating-panel-bg: inherit;
+  --helpra-floating-panel-control-bg: inherit;
+  --helpra-floating-strong-bg: inherit;
+  --helpra-input-bg: inherit;
+  --helpra-notice-bg: inherit;
+  --helpra-select-bg: inherit;
+}
