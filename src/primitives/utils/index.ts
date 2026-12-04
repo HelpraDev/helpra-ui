@@ -14,6 +14,11 @@ export { overflowEdgeThreshold, useOverflowEdges } from "./use-overflow-edges.js
 export { CabinetMotionProvider, CabinetStageContext, useCabinetMotion } from "./cabinet-motion.js";
 export type { CabinetMotionContextValue, CabinetMotionProviderProps } from "./cabinet-motion.js";
 export { installHelpraTooltips } from "./tooltips.js";
+export type { HelpraTooltipOptions } from "./tooltips.js";
+export { installHelpraTooltipBridge, installHelpraTooltipPreview } from "./tooltip-preview.js";
+export type { HelpraTooltipBridgeOptions, HelpraTooltipPreviewOptions } from "./tooltip-preview.js";
+export { useAnchoredOverlay } from "./use-anchored-overlay.js";
+export { useOverlayDismissal } from "./use-overlay-dismissal.js";
 export { hostSurfaces, resolveHostSurface } from "./resolve-host-surface.js";
 export type { HostSurface } from "./resolve-host-surface.js";
 export { allowedLayoutStyleProps, sanitizeLayoutStyle } from "./sanitize-owned-style.js";

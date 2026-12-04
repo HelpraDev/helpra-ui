@@ -11,7 +11,12 @@ export const helpraTokenNames = {
     cardBg: "--card-bg",
     cardIn: "--card-in",
     composerAttachmentBg: "--composer-attachment-bg",
-    fieldBg: "--field-bg"
+    fieldBg: "--field-bg",
+    floatBg: "--float-bg",
+    headerBg: "--header-bg",
+    overlayBg: "--overlay-bg",
+    paper: "--paper",
+    divider: "--surface-divider"
   },
   ink: {
     base: "--ink",
@@ -21,7 +26,8 @@ export const helpraTokenNames = {
     success: "--text-success",
     notice: "--notice-ink",
     client: "--client-ink",
-    feedQuiet: "--feed-quiet"
+    feedQuiet: "--feed-quiet",
+    hwGreen: "--hw-green"
   },
   action: {
     primaryBg: "--works-primary-bg",
@@ -30,7 +36,10 @@ export const helpraTokenNames = {
     dangerBg: "--danger-button-bg",
     dangerInk: "--danger-button-ink",
     focusRing: "--focus-ring",
-    fieldFocusRing: "--field-focus-ring"
+    fieldFocusRing: "--field-focus-ring",
+    copper: "--copper",
+    accentSoft: "--accent-soft",
+    hoverVeil: "--hover-veil"
   },
   selectable: {
     selectedBg: "--selectable-selected-bg",
@@ -67,10 +76,17 @@ export const helpraTokenNames = {
     tab: "--radius-tab",
     detail: "--radius-detail",
     pill: "--radius-pill",
-    tail: "--radius-tail"
+    tail: "--radius-tail",
+    menu: "--radius-menu"
+  },
+  gap: {
+    small: "--gap-sm",
+    medium: "--gap-md",
+    large: "--gap-lg"
   },
   shadow: {
     lift: "--shadow-lift",
+    tight: "--shadow-tight",
     panelEdge: "--shadow-panel-edge",
     float: "--shadow-float",
     overlay: "--shadow-overlay",
@@ -80,7 +96,11 @@ export const helpraTokenNames = {
   motion: {
     fast: "--motion-fast",
     base: "--motion-base",
-    slow: "--motion-slow"
+    slow: "--motion-slow",
+    fastDuration: "--motion-fast-duration",
+    baseDuration: "--motion-base-duration",
+    slowDuration: "--motion-slow-duration",
+    ease: "--motion-ease"
   }
 } as const;
 

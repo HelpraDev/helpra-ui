@@ -11,7 +11,8 @@
   --helpra-select-bg: var(--card-bg);
   background: var(--action-menu-surface);
   border: 0;
-  border-radius: var(--radius-live);
+  border: 0;
+  border-radius: var(--radius-menu);
   box-shadow: var(--shadow-overlay);
   color: var(--ink);
   display: grid;
@@ -21,17 +22,26 @@
 }
 
 .helpra-context-menu {
-  max-width: 300px;
+  max-height: calc(100dvh - 16px);
+  max-width: min(300px, calc(100vw - 16px));
+  min-width: min(196px, calc(100vw - 16px));
   position: fixed;
   z-index: 2147483500;
 }
 
 .helpra-context-menu__header {
-  border-bottom: 1px solid var(--hairline-subtle);
   display: grid;
   gap: 2px;
   margin-bottom: 4px;
   padding: 4px 8px 6px;
+}
+
+.helpra-context-menu__description {
+  color: var(--action-menu-muted-ink);
+  display: block;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-body);
+  white-space: normal;
 }
 
 .helpra-context-menu__kind {
@@ -143,9 +153,14 @@
   transition: background var(--motion-fast), color var(--motion-fast);
 }
 
-.helpra-action-menu__trigger:hover {
+.helpra-action-menu__trigger:hover:not(:disabled) {
   background: var(--selectable-hover-bg);
   color: var(--ink);
+}
+
+.helpra-action-menu__trigger:disabled {
+  color: var(--disabled-ink);
+  cursor: not-allowed;
 }
 
 .helpra-action-menu__trigger:not(.helpra-action-menu__trigger--select):focus-visible:not([data-pointer-focus]) {

@@ -1,6 +1,11 @@
 import { useLayoutEffect } from "react";
 import type { RefObject } from "react";
-import { observeOverlayAppearance, resolveModalOwnerFromElement } from "./overlay-portal.js";
+import {
+  observeOverlayAppearance,
+  resolveModalOwnerFromElement,
+  showOverlayPopover,
+  viewportOverlayHost
+} from "./overlay-portal.js";
 
 interface AnchoredOverlayOptions {
   readonly anchorRef: RefObject<HTMLElement | null>;
@@ -8,6 +13,9 @@ interface AnchoredOverlayOptions {
   readonly open: boolean;
   readonly align: "start" | "end";
   readonly gap?: number | undefined;
+  readonly matchAnchorWidth?: boolean | undefined;
+  readonly maxHeight?: number | undefined;
+  readonly placement?: "vertical" | "submenu" | undefined;
   readonly preferredSide?: "above" | "below" | undefined;
   readonly portalContainer?: HTMLElement | null | undefined;
 }
@@ -45,15 +53,29 @@ function placeOverlay(
   viewport: Window,
   align: AnchoredOverlayOptions["align"],
   gap: number,
-  preferredSide: NonNullable<AnchoredOverlayOptions["preferredSide"]>
+  preferredSide: NonNullable<AnchoredOverlayOptions["preferredSide"]>,
+  matchAnchorWidth: boolean,
+  maxHeight: number,
+  placement: NonNullable<AnchoredOverlayOptions["placement"]>
 ): void {
   const rect = anchor.getBoundingClientRect();
-  const size = popup.getBoundingClientRect();
   const { clientWidth, clientHeight } = anchor.ownerDocument.documentElement;
   const viewportWidth = clientWidth || viewport.innerWidth;
   const viewportHeight = clientHeight || viewport.innerHeight;
+  if (matchAnchorWidth) {
+    popup.style.width = `${Math.min(rect.width, viewportWidth - 2 * viewportGap)}px`;
+  }
+  const size = popup.getBoundingClientRect();
   const borderHeight = popup.offsetHeight - popup.clientHeight;
-  const height = Math.max(size.height, popup.scrollHeight + borderHeight);
+  const height = Math.min(maxHeight, Math.max(size.height, popup.scrollHeight + borderHeight));
+  if (placement === "submenu") {
+    const right = rect.right + gap;
+    const left = right + size.width <= viewportWidth - viewportGap ? right : rect.left - gap - size.width;
+    popup.style.left = `${Math.max(viewportGap, Math.min(left, viewportWidth - size.width - viewportGap))}px`;
+    popup.style.top = `${Math.max(viewportGap, Math.min(rect.top, viewportHeight - height - viewportGap))}px`;
+    popup.style.maxHeight = `${Math.min(maxHeight, viewportHeight - 2 * viewportGap)}px`;
+    return;
+  }
   const available = {
     above: Math.max(0, rect.top - gap - viewportGap),
     below: Math.max(0, viewportHeight - viewportGap - rect.bottom - gap)
@@ -68,7 +90,7 @@ function placeOverlay(
 
   popup.style.left = `${Math.max(viewportGap, Math.min(left, viewportWidth - size.width - viewportGap))}px`;
   popup.style.top = `${Math.max(viewportGap, Math.min(top, viewportHeight - visibleHeight - viewportGap))}px`;
-  popup.style.maxHeight = `${available[side]}px`;
+  popup.style.maxHeight = `${Math.min(maxHeight, available[side])}px`;
 }
 
 export function useAnchoredOverlay({
@@ -77,14 +99,18 @@ export function useAnchoredOverlay({
   open,
   align,
   gap = 4,
+  matchAnchorWidth = false,
+  maxHeight = Infinity,
+  placement = "vertical",
   preferredSide = "below",
   portalContainer
 }: AnchoredOverlayOptions): { readonly container: HTMLElement | null; readonly modalOwner: string | undefined } {
   const anchor = open ? anchorRef.current : null;
   const doc = anchor?.ownerDocument;
-  const container = doc && portalContainer && canHostViewportOverlay(portalContainer, doc)
+  const host = doc ? viewportOverlayHost(doc, anchor) : null;
+  const container = doc && host === doc.body && portalContainer && canHostViewportOverlay(portalContainer, doc)
     ? portalContainer
-    : doc?.body ?? null;
+    : host;
   const modalOwner = resolveModalOwnerFromElement(anchor) ?? undefined;
 
   useLayoutEffect(() => {
@@ -94,7 +120,8 @@ export function useAnchoredOverlay({
 
     // The trigger can have its own fill over the surrounding surface.
     const stopObservingAppearance = observeOverlayAppearance(anchor, popup, anchor.parentElement);
-    const place = () => placeOverlay(anchor, popup, viewport, align, gap, preferredSide);
+    const hidePopover = showOverlayPopover(popup);
+    const place = () => placeOverlay(anchor, popup, viewport, align, gap, preferredSide, matchAnchorWidth, maxHeight, placement);
     place();
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
     observer?.observe(anchor);
@@ -103,11 +130,12 @@ export function useAnchoredOverlay({
     viewport.addEventListener("resize", place);
     return () => {
       stopObservingAppearance();
+      hidePopover();
       observer?.disconnect();
       viewport.removeEventListener("scroll", place, true);
       viewport.removeEventListener("resize", place);
     };
-  }, [align, anchor, container, gap, popupRef, preferredSide]);
+  }, [align, anchor, container, gap, popupRef, preferredSide, matchAnchorWidth, maxHeight, placement]);
 
   return { container, modalOwner };
 }

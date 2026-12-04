@@ -226,8 +226,8 @@ describe("Wave 2 Poka-Yoke Primitives", () => {
   });
 
   it("renders FloatingBar, FloatingPill, and FloatingBarDivider with strict enums and TOCTOU style sanitization", () => {
-    expect(floatingBarSurfaces).toEqual(["panel", "panel-strong"]);
-    expect(floatingBarElevations).toEqual(["lift", "overlay"]);
+    expect(floatingBarSurfaces).toEqual(["panel", "panel-strong", "float"]);
+    expect(floatingBarElevations).toEqual(["lift", "overlay", "fab"]);
     expect(floatingBarOrientations).toEqual(["horizontal", "vertical"]);
 
     const { getReads, style: toctouStyle } = createToctouStyle();

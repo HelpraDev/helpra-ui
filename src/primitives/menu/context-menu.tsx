@@ -1,33 +1,11 @@
 import { Copy, ExternalLink, Link2, RefreshCw } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { createContext, Fragment, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { useClosingCopyRef } from "../modal/modal-closing.js";
-import { handleContextMenuNavigation } from "../utils/context-menu-keyboard.js";
-import { observeOverlayAppearance, resolveModalOwnerFromElement } from "../utils/overlay-portal.js";
+import { resolveModalOwnerFromElement, viewportOverlayHost } from "../utils/overlay-portal.js";
 import { copyText } from "../utils/copy-text.js";
-import { cx } from "../utils/cx.js";
-import { markEscapeHandled } from "../utils/overlay-escape.js";
-
-export interface HelpraContextMenuAction {
-  readonly disabledReason?: string | null | undefined;
-  readonly group?: string | undefined;
-  readonly icon?: LucideIcon | undefined;
-  readonly id: string;
-  readonly label: string;
-  readonly run: () => void;
-  readonly shortcut?: string | undefined;
-  readonly title?: string | undefined;
-}
-
-export interface HelpraContextMenuRequest {
-  readonly actions: readonly HelpraContextMenuAction[];
-  readonly className?: string | undefined;
-  readonly kind?: string | undefined;
-  readonly privateTitle?: boolean | undefined;
-  readonly title?: string | undefined;
-}
+import type { HelpraContextMenuAction, HelpraContextMenuItem, HelpraContextMenuRequest } from "./context-menu-items.js";
+import { ContextMenuPopup } from "./context-menu-popup.js";
 
 export type HelpraContextMenuOpenEvent =
   | MouseEvent
@@ -37,15 +15,17 @@ export type HelpraContextMenuOpenEvent =
 type OpenMenu = (event: HelpraContextMenuOpenEvent, request: HelpraContextMenuRequest) => void;
 
 interface MenuState {
+  readonly id: number;
+  readonly owner: Element | undefined;
   readonly ownerModalId: string | null;
-  readonly request: MenuRequest;
-  readonly themeSource: Element | null;
+  readonly nativeOwner: HTMLDialogElement | null;
+  readonly request: HelpraContextMenuRequest;
+  readonly pointerItems: readonly HelpraContextMenuItem[];
+  readonly themeSource: Element;
   readonly trigger: HTMLElement | null;
   readonly x: number;
   readonly y: number;
 }
-
-type MenuRequest = HelpraContextMenuRequest;
 
 function findOwnerModalId(target: Element | null, trigger: HTMLElement | null): string | null {
   const fromTarget = resolveModalOwnerFromElement(target);
@@ -71,6 +51,8 @@ export interface HelpraContextMenuProviderProps {
   readonly onOpenExternalUrl?: ((url: string) => void) | undefined;
   readonly onReload?: (() => void) | undefined;
   readonly pageActions?: (() => readonly HelpraContextMenuAction[]) | undefined;
+  /** Return a request for a domain target, null to keep its browser menu, or undefined for the default menu. */
+  readonly resolveItems?: ((target: Element, event: MouseEvent) => HelpraContextMenuRequest | null | undefined) | undefined;
 }
 
 export function HelpraContextMenuProvider({
@@ -78,11 +60,16 @@ export function HelpraContextMenuProvider({
   onCopyText,
   onOpenExternalUrl,
   onReload,
-  pageActions
+  pageActions,
+  resolveItems
 }: HelpraContextMenuProviderProps) {
   const [menu, setMenu] = useState<MenuState | null>(null);
+  const [loaded, setLoaded] = useState<{ readonly id: number; readonly items: readonly HelpraContextMenuItem[] }>();
+  const sequence = useRef(0);
   const pageActionsRef = useRef(pageActions);
   pageActionsRef.current = pageActions;
+  const resolveItemsRef = useRef(resolveItems);
+  resolveItemsRef.current = resolveItems;
   const callbacksRef = useRef({ onCopyText, onOpenExternalUrl, onReload });
   callbacksRef.current = { onCopyText, onOpenExternalUrl, onReload };
 
@@ -158,18 +145,24 @@ export function HelpraContextMenuProvider({
   const open = useCallback<OpenMenu>(
     (event, request) => {
       const target = event.target instanceof Element ? event.target : null;
-      const actions = [...(target === null ? [] : pointerActionsFor(target)), ...request.actions];
-      if (actions.length === 0) return;
+      const trigger =
+        (target instanceof HTMLElement && target.closest<HTMLElement>("button, a[href], input, textarea, [tabindex]")) ||
+        (event.currentTarget instanceof HTMLElement ? event.currentTarget : null);
+      const themeSource = target ?? trigger;
+      if (!themeSource) return;
+      const pointerItems = pointerActionsFor(themeSource);
+      if (!pointerItems.length && !(request.items ?? request.actions)?.length && !request.loadItems) return;
       event.preventDefault();
       event.stopPropagation();
-      const trigger =
-        event.currentTarget instanceof HTMLElement
-          ? event.currentTarget
-          : event.target instanceof HTMLElement
-            ? event.target
-            : null;
       const ownerModalId = findOwnerModalId(target, trigger);
-      setMenu({ ownerModalId, request: { ...request, actions }, themeSource: target ?? trigger, trigger, ...openingPointFor(event, trigger) });
+      const owner = ownerModalId === null ? undefined : Array.from(
+        themeSource.ownerDocument.querySelectorAll("[data-modal-id]")
+      ).find((element) => element.getAttribute("data-modal-id") === ownerModalId);
+      const nativeOwner = themeSource.closest<HTMLDialogElement>("dialog[open]");
+      setMenu({
+        id: ++sequence.current, owner, ownerModalId, nativeOwner, request, pointerItems, themeSource, trigger,
+        ...openingPointFor(event, trigger)
+      });
     },
     [pointerActionsFor]
   );
@@ -182,13 +175,14 @@ export function HelpraContextMenuProvider({
     const openFallback = (event: MouseEvent) => {
       if (event.defaultPrevented || lastPointerType === "touch") return;
       const target = event.target instanceof Element ? event.target : null;
-      if (target === null || keepsBrowserMenu(target)) return;
+      if (target === null) return;
       if (target.closest("[role='menu']")) {
         event.preventDefault();
         return;
       }
-      const actions: HelpraContextMenuAction[] = [
-        ...pointerActionsFor(target),
+      const resolved = resolveItemsRef.current?.(target, event);
+      if (resolved === null || (resolved === undefined && keepsBrowserMenu(target))) return;
+      const actions: HelpraContextMenuAction[] = resolved === undefined ? [
         ...(pageActionsRef.current?.() ?? []),
         {
           group: "page",
@@ -197,19 +191,8 @@ export function HelpraContextMenuProvider({
           label: "Обновить",
           run: performReload
         }
-      ];
-      if (actions.length === 0) return;
-      event.preventDefault();
-      const trigger = target instanceof HTMLElement ? target : null;
-      const ownerModalId = findOwnerModalId(target, trigger);
-      setMenu({
-        ownerModalId,
-        request: { actions },
-        themeSource: target,
-        trigger,
-        x: event.clientX,
-        y: event.clientY
-      });
+      ] : [];
+      open(event, resolved ?? { actions });
     };
 
     document.addEventListener("pointerdown", rememberPointer, true);
@@ -218,135 +201,66 @@ export function HelpraContextMenuProvider({
       document.removeEventListener("pointerdown", rememberPointer, true);
       document.removeEventListener("contextmenu", openFallback);
     };
-  }, [performReload, pointerActionsFor]);
+  }, [open, performReload]);
 
-  const close = useCallback(() => {
-    setMenu((current) => {
-      if (current?.trigger && current.trigger.isConnected) {
-        current.trigger.focus({ preventScroll: true });
-      }
-      return null;
-    });
-  }, []);
+  useEffect(() => {
+    if (!menu) return;
+    const { owner, nativeOwner, themeSource } = menu;
+    const doc = themeSource.ownerDocument;
+    const controller = new AbortController();
+    const isOwnerAvailable = () => themeSource.isConnected &&
+      (!owner || owner.isConnected) &&
+      (!nativeOwner || (nativeOwner.isConnected && nativeOwner.open));
+    const dismissIfDetached = () => {
+      if (isOwnerAvailable()) return;
+      controller.abort();
+      setMenu((current) => current?.id === menu.id ? null : current);
+    };
+    const observer = new MutationObserver(dismissIfDetached);
+    observer.observe(doc, { childList: true, subtree: true });
+    const sourceRoot = themeSource.getRootNode();
+    if (sourceRoot !== doc) observer.observe(sourceRoot, { childList: true, subtree: true });
+    if (nativeOwner) observer.observe(nativeOwner, { attributes: true, attributeFilter: ["open"] });
+    dismissIfDetached();
+
+    const load = menu.request.loadItems;
+    const mayUpdate = () => !controller.signal.aborted && isOwnerAvailable();
+    if (load) {
+      void Promise.resolve().then(() => mayUpdate() ? load(controller.signal) : undefined).then((items) => {
+        if (items && mayUpdate()) setLoaded({ id: menu.id, items });
+      }).catch((error: unknown) => {
+        if (mayUpdate()) menu.request.onLoadError?.(error);
+      });
+    }
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
+  }, [menu]);
+
+  function close(returnFocus: boolean): void {
+    setMenu(null);
+    if (returnFocus && menu?.trigger?.isConnected) menu.trigger.focus({ preventScroll: true });
+  }
 
   return (
     <ContextMenuContext.Provider value={open}>
       {children}
-      {menu !== null && typeof document !== "undefined"
-        ? createPortal(<ContextMenuPopup menu={menu} onClose={close} />, document.body)
+      {menu !== null
+        ? createPortal(
+          <ContextMenuPopup
+            key={menu.id}
+            items={[...menu.pointerItems, ...(loaded?.id === menu.id ? loaded.items : menu.request.items ?? menu.request.actions ?? [])]}
+            modalOwner={menu.ownerModalId}
+            onClose={close}
+            point={menu}
+            request={menu.request}
+            source={menu.themeSource}
+          />,
+          viewportOverlayHost(menu.themeSource.ownerDocument, menu.themeSource)
+        )
         : null}
     </ContextMenuContext.Provider>
-  );
-}
-
-function ContextMenuPopup({ menu, onClose }: { readonly menu: MenuState; readonly onClose: () => void }) {
-  const menuRef = useRef<HTMLDivElement | null>(null);
-  const closingRef = useClosingCopyRef<HTMLDivElement>();
-  const [coords, setCoords] = useState({ left: menu.x, top: menu.y });
-
-  useLayoutEffect(() => {
-    const el = menuRef.current;
-    if (el === null) return;
-    const stopObservingAppearance = observeOverlayAppearance(menu.themeSource, el);
-    const rect = el.getBoundingClientRect();
-    const maxLeft = Math.max(viewportGap, window.innerWidth - rect.width - viewportGap);
-    const maxTop = Math.max(viewportGap, window.innerHeight - rect.height - viewportGap);
-    setCoords({
-      left: Math.min(Math.max(viewportGap, menu.x), maxLeft),
-      top: Math.min(Math.max(viewportGap, menu.y), maxTop)
-    });
-    const firstItem = el.querySelector<HTMLElement>("[role='menuitem']:not(:disabled)");
-    firstItem?.focus();
-    return stopObservingAppearance;
-  }, [menu]);
-
-  useEffect(() => {
-    const onPointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && menuRef.current?.contains(event.target)) return;
-      onClose();
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        markEscapeHandled(event);
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation?.();
-        onClose();
-      }
-    };
-    window.addEventListener("pointerdown", onPointerDown, true);
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => {
-      window.removeEventListener("pointerdown", onPointerDown, true);
-      window.removeEventListener("keydown", onKeyDown, true);
-    };
-  }, [onClose]);
-
-  const { request } = menu;
-  let lastGroup: string | undefined;
-
-  return (
-    <div
-      className={cx("helpra-context-menu", "helpra-floating-surface", request.className)}
-      data-helpra-floating-menu="true"
-      data-modal-owner={menu.ownerModalId ?? undefined}
-      data-modal-portal={menu.ownerModalId !== null ? "true" : undefined}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          markEscapeHandled(event.nativeEvent);
-          event.preventDefault();
-          event.stopPropagation();
-          onClose();
-          return;
-        }
-        handleContextMenuNavigation(event);
-      }}
-      ref={(node) => {
-        menuRef.current = node;
-        closingRef(node);
-      }}
-      role="menu"
-      style={{ left: `${coords.left}px`, top: `${coords.top}px` }}
-    >
-      {request.kind || request.title ? (
-        <div className="helpra-context-menu__header">
-          {request.kind ? <span className="helpra-context-menu__kind">{request.kind}</span> : null}
-          {request.title ? (
-            <strong className="helpra-context-menu__title" data-private={request.privateTitle ? "" : undefined}>
-              {request.title}
-            </strong>
-          ) : null}
-        </div>
-      ) : null}
-      {request.actions.map((action, index) => {
-        const showSeparator = index > 0 && action.group !== lastGroup;
-        lastGroup = action.group;
-        const Icon = action.icon;
-        const disabled = Boolean(action.disabledReason);
-        return (
-          <Fragment key={action.id}>
-            {showSeparator ? <div className="helpra-context-menu__separator" role="separator" /> : null}
-            <button
-              aria-disabled={disabled || undefined}
-              className="helpra-context-menu__item"
-              disabled={disabled}
-              onClick={() => {
-                if (disabled) return;
-                onClose();
-                action.run();
-              }}
-              role="menuitem"
-              title={action.disabledReason ?? action.title}
-              type="button"
-            >
-              {Icon ? <Icon aria-hidden="true" size={15} strokeWidth={1.9} /> : null}
-              <span className="helpra-context-menu__label">{action.label}</span>
-              {action.shortcut ? <kbd className="helpra-context-menu__shortcut">{action.shortcut}</kbd> : null}
-            </button>
-          </Fragment>
-        );
-      })}
-    </div>
   );
 }
 

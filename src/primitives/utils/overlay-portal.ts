@@ -1,5 +1,20 @@
 import { hasCardInBackdrop } from "./resolve-host-surface.js";
 
+export function viewportOverlayHost(doc: Document, source: Element | null): HTMLElement {
+  // A modal dialog makes the rest of the document inert, including body portals.
+  return source?.closest<HTMLElement>("dialog[open]") ?? doc.body;
+}
+
+export function showOverlayPopover(element: HTMLElement): () => void {
+  if (typeof element.showPopover !== "function") return () => {};
+  element.setAttribute("popover", "manual");
+  element.showPopover();
+  return () => {
+    if (element.matches(":popover-open")) element.hidePopover();
+    element.removeAttribute("popover");
+  };
+}
+
 export function resolveModalOwnerFromElement(element: Element | null): string | null {
   const boundary = element?.closest("[data-modal-id], [data-modal-portal]");
   if (!boundary) return null;

@@ -63,11 +63,11 @@
     "dist",
     "fonts",
     "LICENSE",
-    "NOTICE",
     "THIRD-PARTY-LICENSES.md",
     "README.md"
   ],
   "scripts": {
+    "prepare": "npm run build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/build-ds-bundle.mjs",
     "test": "vitest run",

@@ -70,7 +70,7 @@ describe("AdvancedSection primitive", () => {
         onOpenChange={onOpenChange}
         ref={ref}
       >
-        <Input defaultValue="http://proxy.example.test:8080" label="Proxy URL" />
+        <Input defaultValue="http://proxy.internal:8080" label="Proxy URL" />
       </AdvancedSection>
     );
 

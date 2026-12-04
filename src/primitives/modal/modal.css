@@ -1,12 +1,18 @@
 .helpra-modal-backdrop {
   align-items: center;
   background: var(--scrim-bg);
+  border: 0;
   display: grid;
   inset: 0;
   justify-items: center;
+  margin: 0;
+  max-height: none;
+  max-width: none;
   padding: var(--space-4);
   position: fixed;
-  z-index: 1200;
+  height: 100%;
+  width: 100%;
+  z-index: calc(1200 + var(--helpra-modal-stack-index, 0));
 }
 
 .helpra-modal {

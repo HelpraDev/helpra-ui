@@ -3,7 +3,7 @@ export type { InputProps } from "./input.js";
 export { Textarea } from "./textarea.js";
 export type { TextareaProps } from "./textarea.js";
 export { Select } from "./select.js";
-export type { SelectOwnedStyle, SelectProps } from "./select.js";
+export type { SelectChangeEvent, SelectControl, SelectOption, SelectOwnedStyle, SelectProps } from "./select.js";
 export { SearchField, useBarSearchEntrance } from "./search-field.js";
 export type { SearchFieldProps } from "./search-field.js";
 export { Switch } from "./switch.js";

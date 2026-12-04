@@ -33,6 +33,16 @@
   display: none;
 }
 
+.helpra-details__chevron {
+  color: var(--text-muted);
+  margin-inline-end: 8px;
+  vertical-align: -2px;
+}
+
+.helpra-details.is-expanded > .helpra-details__summary > .helpra-details__chevron {
+  transform: rotate(90deg);
+}
+
 .helpra-details__summary:focus-visible {
   border-radius: var(--radius-control-xs);
   outline: 1px solid var(--focus-ring);

@@ -1,3 +1,5 @@
+export { isTopmostModalDialog } from "./modal-activation.js";
+
 const focusableSelector = [
   "a[href]",
   "button:not(:disabled)",
@@ -129,14 +131,6 @@ export function trapModalFocus(
   } else {
     dialog.focus();
   }
-}
-
-export function isTopmostModalDialog(
-  dialog: HTMLElement,
-  doc: Pick<Document, "querySelectorAll"> = document
-): boolean {
-  const dialogs = doc.querySelectorAll('[role="dialog"][aria-modal="true"]');
-  return dialogs[dialogs.length - 1] === dialog;
 }
 
 function sortSequentialTabOrder(elements: readonly HTMLElement[]): HTMLElement[] {

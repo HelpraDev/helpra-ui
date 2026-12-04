@@ -102,6 +102,10 @@ function enabledMenuItemsIn(element: HTMLElement | null): HTMLElement[] {
   return Array.from(element?.querySelectorAll<HTMLElement>(enabledMenuItemSelector) ?? []);
 }
 
+export function firstEnabledMenuItem(container: HTMLElement): HTMLElement | null {
+  return container.querySelector<HTMLElement>(enabledMenuItemSelector);
+}
+
 function menuItemIndexForKey(key: string, currentIndex: number, itemCount: number): number {
   if (key === "Home") return 0;
   if (key === "End") return Math.max(0, itemCount - 1);

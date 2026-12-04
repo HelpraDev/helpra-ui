@@ -3,11 +3,17 @@ export {
   useHelpraContextMenu
 } from "./context-menu.js";
 export type {
-  HelpraContextMenuAction,
   HelpraContextMenuOpenEvent,
-  HelpraContextMenuProviderProps,
-  HelpraContextMenuRequest
+  HelpraContextMenuProviderProps
 } from "./context-menu.js";
+export type {
+  HelpraContextMenuAction,
+  HelpraContextMenuItem,
+  HelpraContextMenuRadio,
+  HelpraContextMenuSeparator,
+  HelpraContextMenuSubmenu,
+  HelpraContextMenuRequest
+} from "./context-menu-items.js";
 export { ActionMenu } from "./action-menu.js";
 export type {
   ActionMenuAlign,
@@ -15,5 +21,6 @@ export type {
   ActionMenuProps,
   ActionMenuSection,
   ActionMenuTriggerAppearance,
+  ActionMenuTriggerProps,
   ActionMenuVariant
 } from "./action-menu.js";

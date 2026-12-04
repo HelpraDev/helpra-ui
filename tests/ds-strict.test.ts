@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,6 +34,42 @@ describe("Unified DS Strict Poka-Yoke Gate (check:ds-strict)", () => {
     expect(res.ok).toBe(true);
     expect(res.counts.css).toBeGreaterThan(10);
     expect(res.counts.tsx).toBeGreaterThan(20);
+  });
+
+  it("checks projected component CSS separately from its recorded token prefix", async () => {
+    const { runDsStrictCheck } = await loadDsStrict();
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "helpra-projected-css-"));
+    try {
+      const core = ':root { --ink: #201710; }\n@font-face { src: url("./fonts/local.woff2"); }';
+      const widget = ":root { --hw-panel: #f4ecdf; }\n";
+      const tokens = `${core}\n\n${widget}`;
+      const bundle = `${core.replace("./fonts/", "../fonts/")}\n\n.menu { color: var(--ink); }`;
+      const digest = (value: string) => createHash("sha256").update(value).digest("hex");
+      const bundlePath = path.join(dir, "components/bundle.css");
+      fs.mkdirSync(path.dirname(bundlePath));
+      fs.writeFileSync(bundlePath, bundle);
+      fs.writeFileSync(path.join(dir, "tokens.css"), tokens);
+      fs.writeFileSync(path.join(dir, "tokens-widget-compat.css"), widget);
+      fs.writeFileSync(path.join(dir, "sync-source.json"), JSON.stringify({
+        sourcePackage: "@helpra/ui",
+        schemaVersion: 1,
+        files: {
+          "tokens.css": { sha256: digest(tokens), append: "tokens-widget-compat.css", appendSha256: digest(widget) },
+          "components/bundle.css": { transform: "rewrite-font-urls:./fonts/->../fonts/" }
+        }
+      }));
+      expect(runDsStrictCheck({ targetDir: dir }).violations).toEqual([]);
+      fs.appendFileSync(bundlePath, "\n.menu { color: #db4021; }");
+      expect(runDsStrictCheck({ targetDir: dir }).violations).toEqual([
+        expect.stringContaining("components/bundle.css [ds-strict:no-invented-colors:raw-hex]")
+      ]);
+      fs.appendFileSync(path.join(dir, "tokens-widget-compat.css"), ".invalid { color: #db4021; }");
+      expect(runDsStrictCheck({ targetDir: dir }).violations).toContainEqual(
+        expect.stringContaining("tokens-widget-compat.css [ds-strict:no-invented-colors:raw-hex]")
+      );
+    } finally {
+      fs.rmSync(dir, { force: true, recursive: true });
+    }
   });
 
   it("blocks every forbidden CSS, HTML, and TSX violation in external --target directories", async () => {

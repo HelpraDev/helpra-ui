@@ -208,7 +208,7 @@ try {
   // 5. Verify BOTH Bundler AND NodeNext strict TypeScript checks (--skipLibCheck false!)
   const smokeTsx = `
     import type { ReactElement } from "react";
-    import { createRef } from "react";
+    import { createRef, useState } from "react";
     import { AppShell, Badge, Button, Card, CardHeader, CardList, CardListItem, Composer, DiffCard, DiffLine, FileAttachmentCard, MessageContextRef, Select, Selectable, Switch, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@helpra/ui";
     import { ActionMenu, ChecklistCard, CollapsibleCode, Modal, Notice, SourceBanner } from "@helpra/ui/primitives";
     import { AgentMessageHeader, ComposerPlanDrawer, ContextRefStack, StatusRing } from "@helpra/ui/patterns";
@@ -220,6 +220,7 @@ try {
       const token: string = helpraTokenNames.action.primaryBg;
       const btnRef = createRef<HTMLButtonElement>();
       const divRef = createRef<HTMLDivElement>();
+      const [role, setRole] = useState("a");
       return (
         <AppShell
           activeItemId="home"
@@ -248,8 +249,13 @@ try {
             <Badge dot size="md" tone="info">Beta</Badge>
             <Selectable ref={btnRef} selected variant="card">Selected row</Selectable>
             <Selectable as="div" onClick={() => {}} ref={divRef} selected={false} variant="choice">Div row</Selectable>
-            <Select defaultValue="a" label="Role" style={{ width: 200 }}>
+            <Select defaultValue="a" value={role} name="role" label="Role" style={{ width: 200 }} onChange={(event) => {
+              const name: string = event.currentTarget.name;
+              const value: string = event.target.value;
+              if (event.target.name === name && event.currentTarget.value === value) setRole(value);
+            }}>
               <option value="a">Admin</option>
+              <option value="b">Editor</option>
             </Select>
             <Switch checked onCheckedChange={() => {}} label="Enabled" />
             <Notice tone="warning" title="Notice">Details</Notice>
@@ -375,10 +381,9 @@ try {
     throw new Error(`Unexpected @ds-bundle metadata: ${headerMatch[1]}`);
   }
 
-  const react18Dir = process.env.HELPRA_REACT18_UMD_DIR;
-  if (!react18Dir) {
-    throw new Error("Set HELPRA_REACT18_UMD_DIR to the React 18.3.1 UMD directory. See README.md.");
-  }
+  const react18Dir =
+    process.env.HELPRA_REACT18_UMD_DIR ??
+    path.resolve(rootDir, "..", "..", "design", "systems", "helpra", "components", "lib");
   const react18Path = path.join(react18Dir, "react.production.min.js");
   const reactDom18Path = path.join(react18Dir, "react-dom.production.min.js");
 
@@ -394,7 +399,7 @@ try {
   function runUmdSmoke(bundleSource, label) {
     const dom = new JSDOM("<!doctype html><html><body><div id='root'></div></body></html>", {
       runScripts: "outside-only",
-      url: "https://example.test/"
+      url: "http://localhost/"
     });
     const errors = [];
     dom.window.console.error = (...args) => errors.push(args.join(" "));

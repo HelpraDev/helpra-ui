@@ -75,8 +75,8 @@ function auditOverlaySurface(rel, theme, tokens, violations, { surfaceToken, hos
 }
 
 export function auditTokenFile(rel, tokensCleaned, violations) {
-  if (/--hw-[a-z0-9-]+/i.test(tokensCleaned)) {
-    violations.push(`${rel} [token-canon] Preact widget --hw-* tokens are forbidden`);
+  if (Array.from(tokensCleaned.matchAll(/--hw-[a-z0-9-]+/gi), (match) => match[0]).some((name) => name !== "--hw-green")) {
+    violations.push(`${rel} [token-canon] --hw-green is the only shared widget token`);
   }
   if (!tokensCleaned.includes('[data-theme="light"]') || !tokensCleaned.includes('[data-theme="dark"]')) {
     violations.push(`${rel} [token-canon] Must declare both light and dark themes`);

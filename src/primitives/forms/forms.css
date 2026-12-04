@@ -67,6 +67,12 @@
   resize: vertical;
 }
 
+.helpra-textarea[data-auto-grow] {
+  min-height: 0;
+  resize: none;
+  scrollbar-gutter: stable;
+}
+
 .helpra-input::placeholder {
   color: var(--placeholder);
   opacity: 1;
@@ -101,10 +107,11 @@
   box-shadow: var(--shadow-lift);
   cursor: pointer;
   padding-right: 34px;
+  text-align: start;
 }
 
 .helpra-select__control:hover:not(:disabled) {
-  background-color: color-mix(in srgb, var(--logo-copper) 15%, var(--helpra-select-bg, var(--card-in)));
+  background-color: color-mix(in srgb, var(--ink) 6%, var(--helpra-select-bg, var(--card-in)));
 }
 
 .helpra-select__control:focus-visible {
@@ -143,12 +150,69 @@
 }
 
 .helpra-select__icon {
-  color: var(--logo-copper);
+  color: var(--copper);
+  font-size: var(--font-size-body-large);
+  line-height: 1;
   pointer-events: none;
   position: absolute;
   right: 11px;
   top: 50%;
   transform: translateY(-50%);
+}
+
+.helpra-select__value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.helpra-select__form-value {
+  clip-path: inset(50%);
+  height: 1px;
+  pointer-events: none;
+  position: absolute;
+  width: 1px;
+}
+
+.helpra-select__listbox {
+  background: var(--float-bg);
+  border-radius: var(--radius-menu);
+  box-shadow: var(--shadow-overlay);
+  color: var(--ink);
+  padding: var(--space-1);
+}
+
+.helpra-select__option {
+  align-items: center;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  display: flex;
+  font-size: var(--font-size-body);
+  gap: var(--gap-sm);
+  min-height: 32px;
+  padding: var(--space-1) var(--space-2);
+}
+
+.helpra-select__option[data-active] {
+  background: var(--hover-veil);
+}
+
+.helpra-select__option[aria-disabled="true"] {
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+}
+
+.helpra-select__option-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.helpra-select__option-description {
+  color: var(--text-muted);
+  display: block;
+  font-size: var(--font-size-label);
 }
 
 .helpra-select__control:disabled + .helpra-select__icon {

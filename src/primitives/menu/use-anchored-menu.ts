@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { FocusEvent, KeyboardEvent } from "react";
 import { menuButtonKeyboard } from "../utils/context-menu-keyboard.js";
-import { markEscapeHandled } from "../utils/overlay-escape.js";
 import { useAnchoredOverlay } from "../utils/use-anchored-overlay.js";
+import { useOverlayDismissal } from "../utils/use-overlay-dismissal.js";
 
-export function useAnchoredMenu(align: "start" | "end", portalContainer?: HTMLElement | null) {
-  const [isOpen, setIsOpen] = useState(false);
+export function useAnchoredMenu(align: "start" | "end", portalContainer?: HTMLElement | null, disabled = false) {
+  const [open, setIsOpen] = useState(false);
+  const isOpen = open && !disabled;
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
@@ -13,9 +14,8 @@ export function useAnchoredMenu(align: "start" | "end", portalContainer?: HTMLEl
   const keyboard = menuButtonKeyboard({ isOpen, root: rootRef, popup: popupRef, setOpen: setIsOpen });
   const overlay = useAnchoredOverlay({ open: isOpen, align, anchorRef: triggerRef, popupRef, portalContainer });
 
-  const isInsideMenu = useCallback((target: EventTarget | null): boolean => {
-    return target instanceof Node &&
-      (rootRef.current?.contains(target) === true || popupRef.current?.contains(target) === true);
+  const isInsideMenu = useCallback((target: Node | null): boolean => {
+    return rootRef.current?.contains(target) === true || popupRef.current?.contains(target) === true;
   }, []);
 
   const closeMenu = useCallback((returnFocus = false) => {
@@ -23,30 +23,17 @@ export function useAnchoredMenu(align: "start" | "end", portalContainer?: HTMLEl
     if (returnFocus) triggerRef.current?.focus({ preventScroll: true });
   }, []);
 
+  useOverlayDismissal({
+    document: overlay.container?.ownerDocument ?? null,
+    contains: isInsideMenu,
+    onDismiss: (reason) => closeMenu(reason === "escape")
+  });
   useEffect(() => {
-    const viewport = triggerRef.current?.ownerDocument.defaultView;
-    if (!isOpen || !viewport) return;
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!isInsideMenu(event.target)) closeMenu();
-    };
-    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      markEscapeHandled(event);
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      closeMenu(true);
-    };
-
-    viewport.addEventListener("pointerdown", handlePointerDown);
-    viewport.addEventListener("keydown", handleKeyDown, true);
-    return () => {
-      viewport.removeEventListener("pointerdown", handlePointerDown);
-      viewport.removeEventListener("keydown", handleKeyDown, true);
-    };
-  }, [closeMenu, isInsideMenu, isOpen]);
+    if (disabled) setIsOpen(false);
+  }, [disabled]);
 
   function handleTriggerKeyDown(event: KeyboardEvent<HTMLButtonElement>): void {
+    if (disabled) return;
     if (isOpen && event.key === "Tab") {
       closeMenu();
       return;

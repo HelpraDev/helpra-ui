@@ -4,21 +4,17 @@ Unified open-source React 19 UI component library, design tokens, and workspace 
 
 ## Installation
 
-Build and pack the library from source:
-
 ```bash
-git clone https://github.com/HelpraDev/helpra-ui.git
-cd helpra-ui
-pnpm install --frozen-lockfile
-pnpm build
-pnpm pack
+pnpm add @helpra/ui lucide-react
 ```
 
-From a consumer project next to the cloned repository, install the tarball:
+For installations pinned to a Git revision, use npm with Node.js 22.12+:
 
 ```bash
-pnpm add ../helpra-ui/helpra-ui-0.1.0.tgz lucide-react
+npm install "git+https://github.com/HelpraDev/helpra-ui.git#<sha>"
 ```
+
+npm installs the build dependencies from the repository lockfile and runs `prepare`, which calls `npm run build`. The packed dependency includes ES modules, TypeScript declarations, styles, fonts, and the standalone browser bundle.
 
 Peer dependencies:
 
@@ -71,6 +67,21 @@ applyHelpraTheme("dark");
 const active = readHelpraTheme();
 ```
 
+## Forms and overlays
+
+- Use `Select` with `options`, `value` or `defaultValue`, and `onValueChange(value)` or `onChange(event)`. Both callbacks receive changes from selection, custom entry, and accepted form resets. `SelectChangeEvent` exposes `value` and `name` on `target` and `currentTarget`. Existing `<option>` children remain supported. The ref points to the combobox button, or the text input in editable mode. `searchable` filters options, `suggestions` adds candidates, and `allowCustomValue` commits typed text as it changes. Use `name`, `form`, and `required` for native form submission and validation.
+- Set `Modal.initialFocus` to a ref or a selector inside the dialog, or set `autoFocus` on a field. Closing the dialog restores the opener. Escape and a press on the backdrop dismiss an open child overlay before dismissing the dialog. Custom overlays can opt into this behavior with `useAnchoredOverlay` and `useOverlayDismissal`.
+- Use `ActionMenu.disabled`, `triggerProps` and `renderTrigger` to customize the button. Forward the supplied button props and ref when rendering your own trigger.
+- Open a context menu with `useHelpraContextMenu`, or return a request from `HelpraContextMenuProvider.resolveItems(target, event)`. A resolver result of `null` preserves the browser menu. `undefined` falls back to the provider's default actions. Requests can supply `items` with `action`, `radio`, `submenu` and `separator` entries. `loadItems(signal)` replaces the request's items in the open menu and is aborted on dismissal or when a newer request replaces it.
+- Use `Textarea autoGrow minRows={1} maxRows={5}` for measured sizing. The textarea scrolls internally once it reaches its maximum and forwards its native ref in all modes.
+
+## Floating surfaces and tooltips
+
+- Use `surface="float" elevation="fab"` on `FloatingBar` or `FloatingPill` for canvas controls.
+- Use `Toast variant="compact"` for text and inline actions. Set `surface="panel"` or `elevation="lift"` when that fits the surrounding surface. `Toast` and `ToastRegion` accept a caller-owned `portalContainer`.
+- Install DOM tooltips with `installHelpraTooltips(document, { elevation: "tight", surface: "float" })` for `data-tooltip` or `title` targets. Set `passive: false` for hoverable labels. Elements marked `data-tooltip-passive` still let pointer events pass through. For sandboxed previews, call `installHelpraTooltipBridge(iframe, options)` in the host and `installHelpraTooltipPreview(document, { targetOrigin })` inside the frame. Pass the host's origin as `targetOrigin`. The host accepts messages from the given frame's opaque origin by default. For a non-opaque frame pass its exact origin as `previewOrigin`. Every installer returns a cleanup function.
+- `.helpra-scroll-edges` fades the top and bottom over 18px and 28px by default. Override `--helpra-fade-top-depth`, `--helpra-fade-bottom-depth`, and `--helpra-scrollbar-gutter-width` on the scroller or an ancestor. The scrollbar occupies the unfaded edge.
+
 ## Architecture & Stage 2 Extension Guide
 
 The library is organized into clean, browser-only layers with zero Node.js, Electron, router, or API client dependencies:
@@ -84,7 +95,7 @@ The library is organized into clean, browser-only layers with zero Node.js, Elec
 
 - Primary buttons use `--works-primary-bg` and `--works-primary-ink` with `--shadow-lift`.
 - `Select` (`.helpra-select__control`), `WindowBarSliceMenu` (`.helpra-slice-menu__trigger`), and selection-mode `ActionMenu` (`.helpra-action-menu__trigger--select`) always carry `box-shadow: var(--shadow-lift)` (composed with a 1px `var(--field-focus-ring)` on `:focus-visible`, flat only when `:disabled`) on a nearest-surface-aware fill (`--helpra-select-bg`), with elevation owned strictly by the component.
-- `ActionMenu`, `WindowBarTitleMenu`, `WindowBarSliceMenu`, and `ProviderUsagePopover` attach their overlays to the trigger document's `body` and follow the trigger's nearest `data-theme`. Use `portalContainer` for a viewport-level host outside the modal and any clipping or stacking context.
+- Anchored `Select`, `ActionMenu`, and `ProviderUsagePopover` overlays follow the trigger's nearest `data-theme`. They use fixed positioning and the browser top layer when available. The default host is the trigger document's `body`, or the enclosing native dialog. Use `portalContainer` to override the body host with a viewport-level element.
 - `Badge` renders calm translucent fills across 6 semantic tones (`neutral`, `accent`, `info`, `success`, `warning`, `danger`) with neutral base ink, `border-radius: var(--radius-pill)`, zero border, zero shadow, and zero uppercase text transforms.
 - `Selectable` enforces zero borders at rest (`no-selection-border`), using `--selectable-selected-bg` for selection and `:focus-visible` exclusively for keyboard focus rings.
 - Surfaces and controls use distinct fills and compact black shadows. A CSS gate rejects decorative borders, outlines, and shadow rings. Internal separators, control glyphs, focus indicators, and system-color borders in forced-colors mode are allowed.
@@ -95,20 +106,10 @@ The library is organized into clean, browser-only layers with zero Node.js, Elec
 ```bash
 NODE_OPTIONS=--max-old-space-size=4096 pnpm typecheck
 NODE_OPTIONS=--max-old-space-size=4096 pnpm build
-NODE_OPTIONS=--max-old-space-size=4096 pnpm test --maxWorkers=3
+NODE_OPTIONS=--max-old-space-size=4096 pnpm test
 NODE_OPTIONS=--max-old-space-size=4096 pnpm run check:css
-NODE_OPTIONS=--max-old-space-size=4096 pnpm run check:ds-strict
 NODE_OPTIONS=--max-old-space-size=4096 pnpm run check:oss
-```
-
-The consumer smoke test also runs the browser bundle against React 18.3.1 UMD in JSDOM. Extract the UMD files from the npm tarballs into a temporary directory:
-
-```bash
-react18_dir=$(mktemp -d)
-npm pack --ignore-scripts --pack-destination="$react18_dir" react@18.3.1 react-dom@18.3.1
-tar -xOf "$react18_dir/react-18.3.1.tgz" package/umd/react.production.min.js > "$react18_dir/react.production.min.js"
-tar -xOf "$react18_dir/react-dom-18.3.1.tgz" package/umd/react-dom.production.min.js > "$react18_dir/react-dom.production.min.js"
-HELPRA_REACT18_UMD_DIR="$react18_dir" NODE_OPTIONS=--max-old-space-size=4096 pnpm run smoke:consumer
+NODE_OPTIONS=--max-old-space-size=4096 pnpm run smoke:consumer
 ```
 
 ## Typography & Fonts

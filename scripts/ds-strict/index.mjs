@@ -5,6 +5,7 @@ import { flattenCssImports } from "../css-gates/parse.mjs";
 import { auditDsStrictCss } from "./css-rules.mjs";
 import { auditDsStrictHtml } from "./html-rules.mjs";
 import { auditDsStrictTsx } from "./tsx-rules.mjs";
+import { readSyncedTokenPrefix } from "./synced-tokens.mjs";
 
 export { auditDsStrictCss } from "./css-rules.mjs";
 export { auditDsStrictHtml } from "./html-rules.mjs";
@@ -112,15 +113,20 @@ export function runDsStrictCheck(options = {}) {
     const files = fs.statSync(targetDir).isFile()
       ? [targetDir]
       : walkFiles(targetDir, [], { skipDist: true }).sort();
+    const projection = readSyncedTokenPrefix(targetDir);
 
     for (const file of files) {
       if (isTestFile(file)) continue;
       const rel = path.relative(targetDir, file) || path.basename(file);
       const ext = path.extname(file).toLowerCase();
       if (CSS_EXTS.has(ext)) {
-        if (isTokenCssFile(file)) continue;
+        if (isTokenCssFile(file) || rel === projection?.widgetPath) continue;
         cssCount += 1;
-        violations.push(...auditDsStrictCss(fs.readFileSync(file, "utf8"), rel, { checkForbiddenTokens: true, requireSelectBaseRule: false }));
+        const raw = fs.readFileSync(file, "utf8");
+        const css = projection && rel === projection.bundlePath && raw.startsWith(projection.prefix)
+          ? raw.slice(projection.prefix.length)
+          : raw;
+        violations.push(...auditDsStrictCss(css, rel, { checkForbiddenTokens: true, requireSelectBaseRule: false }));
       } else if (HTML_EXTS.has(ext)) {
         htmlCount += 1;
         violations.push(...auditDsStrictHtml(fs.readFileSync(file, "utf8"), rel));

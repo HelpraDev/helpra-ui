@@ -51,6 +51,18 @@
   box-shadow: var(--shadow-lift);
 }
 
+.helpra-floating-bar--float {
+  --helpra-button-bg: var(--card-bg);
+  --helpra-chip-bg: var(--card-bg);
+  --helpra-choice-card-bg: var(--card-bg);
+  --helpra-select-bg: var(--card-bg);
+  background-color: var(--float-bg);
+}
+
+.helpra-floating-bar--fab {
+  box-shadow: var(--shadow-fab);
+}
+
 .helpra-floating-bar--overlay {
   box-shadow: var(--shadow-overlay);
 }

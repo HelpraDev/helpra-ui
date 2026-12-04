@@ -490,7 +490,7 @@ describe("Select & Dropdown Selection Canonical Shadow Invariants", () => {
     expect(overflowMenuTrigger).not.toHaveClass("helpra-action-menu__trigger--select");
   });
 
-  it("uses TypeScript AST inspection to ensure no raw <select> or createElement('select') exists anywhere in src/**/*.{ts,tsx} outside Select", () => {
+  it("keeps native select elements out of the package source", () => {
     const sourceFiles = walkSourceFiles(path.join(rootDir, "src"));
     const rawSelectFiles: string[] = [];
 
@@ -502,7 +502,7 @@ describe("Select & Dropdown Selection Canonical Shadow Invariants", () => {
       }
     }
 
-    expect(rawSelectFiles).toEqual(["src/primitives/forms/select.tsx"]);
+    expect(rawSelectFiles).toEqual([]);
 
     // AST regression suite: JSX, direct, property, bracket, destructured, chained, aliased import, template literal, const tag
     expect(hasRawSelectElementCreation(`export const X = () => <select />;`)).toBe(true);

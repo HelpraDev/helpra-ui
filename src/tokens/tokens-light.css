@@ -36,6 +36,9 @@
   --gap-row: 8px;
   --gap-card: 12px;
   --gap-section: 32px;
+  --gap-sm: var(--gap-row);
+  --gap-md: var(--gap-card);
+  --gap-lg: var(--gap-section);
   --window-pad-x: 40px;
   --works-window-header-height: 49px;
   --works-chat-max-width: 760px;
@@ -57,6 +60,7 @@
   --radius-overlay: 17px;
   --radius-live-lg: 15px;
   --radius-live: 13px;
+  --radius-menu: var(--radius-live);
   --radius-panel: 13px;
   --radius-block: 8px;
   --radius-control-sm: 8px;
@@ -64,9 +68,13 @@
   --works-radius-scale: 0.7;
 
   /* Motion */
-  --motion-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
-  --motion-base: 200ms cubic-bezier(0.2, 0, 0, 1);
-  --motion-slow: 300ms cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-fast-duration: 120ms;
+  --motion-base-duration: 200ms;
+  --motion-slow-duration: 300ms;
+  --motion-fast: var(--motion-fast-duration) var(--motion-ease);
+  --motion-base: var(--motion-base-duration) var(--motion-ease);
+  --motion-slow: var(--motion-slow-duration) var(--motion-ease);
   --motion-shimmer: 1800ms linear infinite;
   --motion-skeleton-delay: 300ms;
   --motion-skeleton-hold: 400ms;
@@ -82,7 +90,12 @@
   --card-in: #ffffff;
   --composer-attachment-bg: #f4f1ec;
   --field-bg: var(--panel-strong);
-  --float-bg: var(--card-bg);
+  --float-bg: #fcfbf9;
+  --header-bg: var(--float-bg);
+  --overlay-bg: var(--paper);
+  --paper: #fcfbf9;
+  --surface-divider: color-mix(in srgb, var(--line) 48%, transparent);
+  --hover-veil: rgba(55, 50, 44, 0.06);
   --float-input: var(--card-in);
   --input-on-window: var(--panel-strong);
   --segmented-track-bg: #dcd7cf;
@@ -122,6 +135,9 @@
   --resize-line: var(--logo-copper);
   --accent: #c97454;
   --blue: var(--accent);
+  --copper: var(--accent);
+  --accent-soft: color-mix(in srgb, var(--logo-copper) 16%, transparent);
+  --hw-green: #39764d;
   --focus-ring: #827873;
   --field-focus-ring: rgba(147, 108, 88, 0.38);
 

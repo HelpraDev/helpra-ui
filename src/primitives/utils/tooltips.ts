@@ -1,112 +1,136 @@
-const tooltipDelayMs = 450;
-const tooltipGap = 6;
-const tooltipViewportMargin = 8;
+import { createTooltipLayer } from "./tooltip-layer.js";
+import type { HelpraTooltipOptions } from "./tooltip-layer.js";
 
-export function installHelpraTooltips(doc: Document = document): () => void {
-  if (typeof window === "undefined") {
-    return () => {};
-  }
+export type { HelpraTooltipOptions };
 
-  let activeTarget: HTMLElement | null = null;
+const previewFrames = new WeakMap<Element, number>();
+const previewRegistration = "helpra:tooltip-preview-registered";
+
+export function registerTooltipPreviewFrame(frame: HTMLIFrameElement): () => void {
+  const registrations = previewFrames.get(frame) ?? 0;
+  previewFrames.set(frame, registrations + 1);
+  const EventType = frame.ownerDocument.defaultView?.Event;
+  if (registrations === 0 && EventType) frame.dispatchEvent(new EventType(previewRegistration));
+  let registered = true;
+  return () => {
+    if (!registered) return;
+    registered = false;
+    const remaining = (previewFrames.get(frame) ?? 1) - 1;
+    if (remaining) previewFrames.set(frame, remaining);
+    else previewFrames.delete(frame);
+  };
+}
+
+interface TooltipTarget {
+  readonly element: HTMLElement;
+  readonly label: string;
+  readonly passive: boolean;
+}
+
+interface TooltipHover {
+  readonly contains: (node: Node) => boolean;
+  readonly cancelLeave: () => void;
+  readonly leave: (dismiss: () => void) => void;
+}
+
+export function trackTooltipTargets(
+  doc: Document,
+  delay: number,
+  notify: (target: TooltipTarget | null) => void,
+  hover?: TooltipHover
+): () => void {
+  const view = doc.defaultView;
+  if (!view) return () => {};
+  const controller = new view.AbortController();
+  const listen = { capture: true, signal: controller.signal };
+  let target: HTMLElement | null = null;
   let storedTitle: string | null = null;
-  let timer = 0;
-
-  const tip = doc.createElement("div");
-  tip.className = "helpra-tooltip";
-  tip.setAttribute("role", "tooltip");
-  tip.hidden = true;
-
-  function restoreTitle(): void {
-    if (activeTarget !== null && storedTitle !== null) {
-      activeTarget.setAttribute("title", storedTitle);
-    }
-    storedTitle = null;
-  }
+  let timer: number | undefined;
+  let wasShown = false;
 
   function hide(): void {
-    window.clearTimeout(timer);
-    timer = 0;
-    restoreTitle();
-    activeTarget = null;
-    tip.hidden = true;
+    hover?.cancelLeave();
+    if (timer !== undefined) view?.clearTimeout(timer);
+    if (target && storedTitle !== null && !target.hasAttribute("title")) target.setAttribute("title", storedTitle);
+    if (wasShown) notify(null);
+    target = null;
+    storedTitle = null;
+    timer = undefined;
+    wasShown = false;
   }
 
-  function positionTip(target: HTMLElement): void {
-    if (!tip.isConnected) {
-      doc.body.appendChild(tip);
-    }
-    const rect = target.getBoundingClientRect();
-    tip.hidden = false;
-    const tipRect = tip.getBoundingClientRect();
-    let left = rect.left + (rect.width - tipRect.width) / 2;
-    left = Math.max(tooltipViewportMargin, Math.min(left, window.innerWidth - tipRect.width - tooltipViewportMargin));
-    let top = rect.top - tipRect.height - tooltipGap;
-    if (top < tooltipViewportMargin) {
-      top = rect.bottom + tooltipGap;
-    }
-    tip.style.left = `${Math.round(left)}px`;
-    tip.style.top = `${Math.round(top)}px`;
-  }
-
-  function scheduleShow(target: HTMLElement): void {
-    const title = target.getAttribute("title");
-    if (!title) return;
-    if (activeTarget === target) return;
+  const schedule = (eventTarget: EventTarget | null, wait: number) => {
+    const element = eventTarget instanceof view.Element
+      ? eventTarget.closest<HTMLElement>("[data-tooltip], [title]")
+      : null;
+    if (!element || element === target || element.closest("[inert]")) return;
+    const isPreviewFrame = previewFrames.has(element);
+    const label = element.dataset["tooltip"] ?? (isPreviewFrame ? null : element.getAttribute("title"));
+    if (!label?.trim()) return;
     hide();
-    activeTarget = target;
-    storedTitle = title;
-    target.removeAttribute("title");
-    tip.textContent = title;
-    timer = window.setTimeout(() => {
-      if (activeTarget === target && target.isConnected) {
-        positionTip(target);
+    target = element;
+    storedTitle = isPreviewFrame ? null : element.getAttribute("title");
+    if (storedTitle !== null) element.removeAttribute("title");
+    timer = view.setTimeout(() => {
+      if (target === element && element.isConnected) {
+        wasShown = true;
+        notify({ element, label, passive: element.hasAttribute("data-tooltip-passive") });
       }
-    }, tooltipDelayMs);
+    }, wait);
+  };
+
+  doc.addEventListener(previewRegistration, (event) => { if (event.target === target) hide(); }, listen);
+  doc.addEventListener("pointerover", (event) => {
+    if (event.pointerType === "touch") return;
+    if (event.target instanceof view.Node && (target?.contains(event.target) || hover?.contains(event.target))) {
+      hover?.cancelLeave();
+    } else {
+      schedule(event.target, delay);
+    }
+  }, listen);
+  doc.addEventListener("pointerout", (event) => {
+    if (event.pointerType === "touch") return;
+    const next = event.relatedTarget;
+    if (next instanceof view.Node && (target?.contains(next) || hover?.contains(next))) return;
+    if (hover) hover.leave(hide);
+    else hide();
+  }, listen);
+  doc.addEventListener("focusin", (event) => schedule(event.target, 0), listen);
+  doc.addEventListener("focusout", hide, listen);
+  doc.addEventListener("pointerdown", hide, listen);
+  view.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); }, listen);
+  view.addEventListener("scroll", (event) => {
+    if (!(event.target instanceof view.Node) || !hover?.contains(event.target)) hide();
+  }, listen);
+  view.addEventListener("resize", hide, listen);
+  view.addEventListener("pagehide", hide, listen);
+  return () => { controller.abort(); hide(); };
+}
+
+export function installHelpraTooltips(
+  doc: Document | undefined = typeof document === "undefined" ? undefined : document,
+  options: HelpraTooltipOptions = {}
+): () => void {
+  if (!doc) return () => {};
+  const layer = createTooltipLayer(doc, options);
+  let described: HTMLElement | null = null;
+
+  function describe(element: HTMLElement, show: boolean): void {
+    const existing = element.getAttribute("aria-describedby")?.split(/\s+/).filter(Boolean) ?? [];
+    const ids = existing.filter((id) => id !== layer.id);
+    if (show) ids.push(layer.id);
+    if (ids.length) element.setAttribute("aria-describedby", ids.join(" "));
+    else element.removeAttribute("aria-describedby");
   }
 
-  const onPointerOver = (event: PointerEvent) => {
-    if (event.pointerType === "touch") return;
-    const target = event.target instanceof Element ? event.target.closest<HTMLElement>("[title]") : null;
-    if (target !== null) {
-      scheduleShow(target);
+  return trackTooltipTargets(doc, options.delay ?? 450, (target) => {
+    if (described) describe(described, false);
+    described = null;
+    if (target && layer.show(target.element, target.label, target.element.getBoundingClientRect(), target.passive)) {
+      described = target.element;
+      describe(described, true);
+    } else {
+      layer.hide();
     }
-  };
-
-  const onPointerOut = (event: PointerEvent) => {
-    if (activeTarget === null) return;
-    const related = event.relatedTarget instanceof Node ? event.relatedTarget : null;
-    if (related !== null && activeTarget.contains(related)) return;
-    hide();
-  };
-
-  const onFocusIn = (event: FocusEvent) => {
-    const target = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>("[title]") : null;
-    if (target !== null) {
-      scheduleShow(target);
-    }
-  };
-
-  const onKeyDown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") hide();
-  };
-
-  doc.addEventListener("pointerover", onPointerOver);
-  doc.addEventListener("pointerout", onPointerOut);
-  doc.addEventListener("focusin", onFocusIn);
-  doc.addEventListener("focusout", hide);
-  doc.addEventListener("pointerdown", hide);
-  doc.addEventListener("keydown", onKeyDown);
-  window.addEventListener("scroll", hide, true);
-
-  return () => {
-    hide();
-    tip.remove();
-    doc.removeEventListener("pointerover", onPointerOver);
-    doc.removeEventListener("pointerout", onPointerOut);
-    doc.removeEventListener("focusin", onFocusIn);
-    doc.removeEventListener("focusout", hide);
-    doc.removeEventListener("pointerdown", hide);
-    doc.removeEventListener("keydown", onKeyDown);
-    window.removeEventListener("scroll", hide, true);
-  };
+  }, layer);
 }

@@ -1,9 +1,13 @@
 .helpra-anchored-overlay {
+  border: 0;
   box-sizing: border-box;
+  inset: auto;
+  margin: 0;
   max-width: calc(100vw - 16px);
   overflow: auto;
   overscroll-behavior: contain;
   position: fixed;
+  scrollbar-gutter: stable;
   width: max-content;
   z-index: 1300;
 }

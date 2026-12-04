@@ -1,6 +1,6 @@
 import { Check, MoreHorizontal } from "lucide-react";
 import { Fragment } from "react";
-import type { ReactNode } from "react";
+import type { ButtonHTMLAttributes, ComponentPropsWithRef, ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "../utils/cx.js";
 import { useHelpraLabels } from "../utils/labels.js";
@@ -27,20 +27,26 @@ export interface ActionMenuSection {
 export type ActionMenuVariant = "default" | "tree";
 export type ActionMenuAlign = "start" | "end";
 export type ActionMenuTriggerAppearance = "auto" | "plain" | "select";
+export type ActionMenuTriggerProps = ComponentPropsWithRef<"button">;
 
 export interface ActionMenuProps {
   readonly align?: ActionMenuAlign | undefined;
   readonly className?: string | undefined;
+  readonly disabled?: boolean | undefined;
   readonly items?: readonly ActionMenuItem[] | undefined;
   readonly menuLabel?: string | undefined;
-  /** Viewport-level host outside the modal. Defaults to the trigger document's body. */
+  /** Viewport-level host. An enclosing native dialog takes precedence. */
   readonly portalContainer?: HTMLElement | null | undefined;
   readonly popupClassName?: string | undefined;
+  /** Render a button and forward the supplied ref, ARIA attributes and handlers to it. */
+  readonly renderTrigger?: ((props: ActionMenuTriggerProps) => ReactNode) | undefined;
   readonly sections?: readonly ActionMenuSection[] | undefined;
   readonly trigger?: ReactNode | undefined;
   readonly triggerAppearance?: ActionMenuTriggerAppearance | undefined;
   readonly triggerClassName?: string | undefined;
   readonly triggerLabel?: string | undefined;
+  readonly triggerProps?: Omit<ButtonHTMLAttributes<HTMLButtonElement>,
+    "children" | "disabled" | "aria-controls" | "aria-expanded" | "aria-haspopup" | "type"> | undefined;
   readonly triggerTitle?: string | undefined;
   readonly variant?: ActionMenuVariant | undefined;
 }
@@ -52,20 +58,23 @@ export interface ActionMenuProps {
 export function ActionMenu({
   align = "end",
   className,
+  disabled = false,
   items,
   menuLabel,
   portalContainer,
   popupClassName,
+  renderTrigger,
   sections,
   trigger,
   triggerAppearance = "auto",
   triggerClassName,
   triggerLabel,
+  triggerProps,
   triggerTitle,
   variant = "default"
 }: ActionMenuProps) {
   const labels = useHelpraLabels();
-  const menu = useAnchoredMenu(align, portalContainer);
+  const menu = useAnchoredMenu(align, portalContainer, disabled);
 
   const normalizedSections: readonly ActionMenuSection[] =
     sections !== undefined
@@ -79,6 +88,32 @@ export function ActionMenu({
   const hasRadioItems = allItems.some((item) => item.checked !== undefined);
   const isSelectionTrigger =
     triggerAppearance === "select" || (triggerAppearance === "auto" && hasRadioItems);
+  const buttonProps: ActionMenuTriggerProps = {
+    ...triggerProps,
+    "aria-controls": menu.isOpen ? menu.menuId : undefined,
+    "aria-expanded": menu.isOpen,
+    "aria-haspopup": "menu",
+    "aria-label": triggerProps?.["aria-label"] ?? (trigger === undefined ? effectiveTriggerLabel : triggerLabel),
+    children: trigger ?? <MoreHorizontal aria-hidden="true" size={16} strokeWidth={1.9} />,
+    className: cx(
+      "helpra-action-menu__trigger",
+      isSelectionTrigger && "helpra-action-menu__trigger--select",
+      triggerClassName,
+      triggerProps?.className
+    ),
+    disabled,
+    onClick(event) {
+      triggerProps?.onClick?.(event);
+      if (!disabled && !event.defaultPrevented) menu.handleTriggerClick(event);
+    },
+    onKeyDown(event) {
+      triggerProps?.onKeyDown?.(event);
+      if (!event.defaultPrevented) menu.handleTriggerKeyDown(event);
+    },
+    ref: menu.triggerRef,
+    title: triggerTitle ?? triggerProps?.title ?? effectiveTriggerLabel,
+    type: "button"
+  };
 
   function renderMenuItem(item: ActionMenuItem, index: number) {
     const isRadio = item.checked !== undefined;
@@ -131,24 +166,7 @@ export function ActionMenu({
       onBlur={menu.handleRootBlur}
       ref={menu.rootRef}
     >
-      <button
-        aria-controls={menu.isOpen ? menu.menuId : undefined}
-        aria-expanded={menu.isOpen}
-        aria-haspopup="menu"
-        aria-label={trigger === undefined ? effectiveTriggerLabel : triggerLabel}
-        className={cx(
-          "helpra-action-menu__trigger",
-          isSelectionTrigger && "helpra-action-menu__trigger--select",
-          triggerClassName
-        )}
-        onClick={menu.handleTriggerClick}
-        onKeyDown={menu.handleTriggerKeyDown}
-        ref={menu.triggerRef}
-        title={triggerTitle ?? effectiveTriggerLabel}
-        type="button"
-      >
-        {trigger ?? <MoreHorizontal aria-hidden="true" size={16} strokeWidth={1.9} />}
-      </button>
+      {renderTrigger ? renderTrigger(buttonProps) : <button {...buttonProps} />}
 
       {menu.container ? createPortal(
         <div

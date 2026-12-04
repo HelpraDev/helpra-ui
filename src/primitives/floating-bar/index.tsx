@@ -4,10 +4,10 @@ import { cx } from "../utils/cx.js";
 import { sanitizeOwnedStyle } from "../utils/sanitize-owned-style.js";
 import type { ForbiddenColorStyleProp, OwnedSurfaceStyle } from "../utils/sanitize-owned-style.js";
 
-export const floatingBarSurfaces = ["panel", "panel-strong"] as const;
+export const floatingBarSurfaces = ["panel", "panel-strong", "float"] as const;
 export type FloatingBarSurface = (typeof floatingBarSurfaces)[number];
 
-export const floatingBarElevations = ["lift", "overlay"] as const;
+export const floatingBarElevations = ["lift", "overlay", "fab"] as const;
 export type FloatingBarElevation = (typeof floatingBarElevations)[number];
 
 export const floatingBarOrientations = ["horizontal", "vertical"] as const;

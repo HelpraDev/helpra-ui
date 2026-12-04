@@ -4,6 +4,14 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
+  --gap-sm: var(--gap-row);
+  --gap-md: var(--gap-card);
+  --gap-lg: var(--gap-section);
+  --radius-menu: var(--radius-live);
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-fast-duration: 120ms;
+  --motion-base-duration: 200ms;
+  --motion-slow-duration: 300ms;
   --radius-window: 17px;
 
   /* Surfaces (Dark "Графит" matte graphite surface ladder) */
@@ -16,8 +24,13 @@
   --card-bg: #3a3a3a;
   --card-in: #454545;
   --composer-attachment-bg: #404040;
-  --field-bg: var(--panel-strong);
-  --float-bg: var(--card-bg);
+  --field-bg: #383838;
+  --float-bg: #2a2a2a;
+  --header-bg: var(--float-bg);
+  --overlay-bg: #3a3a3a;
+  --paper: #fcfbf9;
+  --surface-divider: color-mix(in srgb, var(--ink) 14%, transparent);
+  --hover-veil: rgba(255, 255, 255, 0.06);
   --float-input: var(--card-in);
   --input-on-window: #414141;
   --segmented-track-bg: #232323;
@@ -57,6 +70,9 @@
   --resize-line: var(--logo-copper);
   --accent: #d36d57;
   --blue: var(--accent);
+  --copper: var(--accent);
+  --accent-soft: color-mix(in srgb, var(--logo-copper) 16%, transparent);
+  --hw-green: #8fce98;
   --focus-ring: #9e928b;
   --field-focus-ring: rgba(208, 167, 143, 0.38);
 

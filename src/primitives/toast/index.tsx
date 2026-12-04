@@ -1,6 +1,7 @@
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from "lucide-react";
 import { forwardRef } from "react";
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cx } from "../utils/cx.js";
 import { useHelpraLabels } from "../utils/labels.js";
 import { sanitizeOwnedStyle } from "../utils/sanitize-owned-style.js";
@@ -13,6 +14,9 @@ export const toastRegionPositions = ["bottom-end", "bottom-center", "top-end", "
 export type ToastRegionPosition = (typeof toastRegionPositions)[number];
 
 export type ToastOwnedStyle = OwnedSurfaceStyle<ForbiddenColorStyleProp>;
+export type ToastVariant = "default" | "compact";
+export type ToastSurface = "float" | "panel";
+export type ToastElevation = "overlay" | "lift";
 
 const validToastTones = new Set<string>(toastTones);
 const validPositions = new Set<string>(toastRegionPositions);
@@ -21,11 +25,15 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, "style"
   readonly action?: ReactNode | undefined;
   readonly description?: ReactNode | undefined;
   readonly dismissLabel?: string | undefined;
+  readonly elevation?: ToastElevation | undefined;
   readonly icon?: ReactNode | undefined;
   readonly onDismiss?: (() => void) | undefined;
+  readonly portalContainer?: HTMLElement | null | undefined;
   readonly style?: ToastOwnedStyle | undefined;
-  readonly title: ReactNode;
+  readonly surface?: ToastSurface | undefined;
+  readonly title?: ReactNode | undefined;
   readonly tone?: ToastTone | undefined;
+  readonly variant?: ToastVariant | undefined;
 }
 
 function defaultToastIcon(tone: ToastTone): ReactNode {
@@ -50,15 +58,20 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
     action,
     "aria-atomic": ariaAtomic,
     "aria-live": ariaLive,
+    children,
     className,
     description,
     dismissLabel,
+    elevation = "overlay",
     icon,
     onDismiss,
+    portalContainer,
     role,
     style,
+    surface = "float",
     title,
     tone = "neutral",
+    variant = "default",
     ...props
   },
   ref
@@ -68,26 +81,28 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   const resolvedRole = role ?? (resolvedTone === "danger" || resolvedTone === "warning" ? "alert" : "status");
   const resolvedAriaLive = ariaLive ?? (resolvedRole === "alert" ? "assertive" : "polite");
   const safeStyle = sanitizeOwnedStyle(style as CSSProperties | undefined, { forbidColor: true });
+  const resolvedIcon = icon ?? (variant === "default" ? defaultToastIcon(resolvedTone) : null);
 
-  return (
+  const toast = (
     <div
       {...props}
       aria-atomic={ariaAtomic ?? true}
       aria-live={resolvedAriaLive}
-      className={cx("helpra-toast", `helpra-toast--${resolvedTone}`, className)}
+      className={cx("helpra-toast", `helpra-toast--${resolvedTone}`, variant === "compact" && "helpra-toast--compact", className)}
+      data-elevation={elevation}
+      data-surface={variant === "compact" ? surface : undefined}
       data-tone={resolvedTone}
       ref={ref}
       role={resolvedRole}
       style={safeStyle}
     >
-      <span aria-hidden="true" className="helpra-toast__icon">
-        {icon ?? defaultToastIcon(resolvedTone)}
-      </span>
+      {resolvedIcon !== null ? <span aria-hidden="true" className="helpra-toast__icon">{resolvedIcon}</span> : null}
       <div className="helpra-toast__copy">
-        <strong className="helpra-toast__title">{title}</strong>
+        {title !== undefined && title !== null ? <strong className="helpra-toast__title">{title}</strong> : null}
         {description !== undefined && description !== null ? (
           <div className="helpra-toast__description">{description}</div>
         ) : null}
+        {children}
       </div>
       {action !== undefined && action !== null ? <div className="helpra-toast__action">{action}</div> : null}
       {onDismiss !== undefined ? (
@@ -102,10 +117,12 @@ export const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
       ) : null}
     </div>
   );
+  return portalContainer ? createPortal(toast, portalContainer) : toast;
 });
 
 export interface ToastRegionProps extends HTMLAttributes<HTMLElement> {
   readonly label?: string | undefined;
+  readonly portalContainer?: HTMLElement | null | undefined;
   readonly position?: ToastRegionPosition | undefined;
 }
 
@@ -113,11 +130,11 @@ export interface ToastRegionProps extends HTMLAttributes<HTMLElement> {
  * Fixed live notification container hosting stacked `Toast` items.
  */
 export const ToastRegion = forwardRef<HTMLElement, ToastRegionProps>(function ToastRegion(
-  { children, className, label = "Уведомления", position = "bottom-end", ...props },
+  { children, className, label = "Уведомления", portalContainer, position = "bottom-end", ...props },
   ref
 ) {
   const resolvedPosition: ToastRegionPosition = validPositions.has(position) ? position : "bottom-end";
-  return (
+  const region = (
     <section
       {...props}
       aria-label={label}
@@ -129,4 +146,5 @@ export const ToastRegion = forwardRef<HTMLElement, ToastRegionProps>(function To
       {children}
     </section>
   );
+  return portalContainer ? createPortal(region, portalContainer) : region;
 });

@@ -90,12 +90,12 @@ describe("Design System Canon Contracts", () => {
     expect(flatCard && getComputedStyle(flatCard).boxShadow).toBe("none");
   });
 
-  it("defines Light and Dark themes with Works-canon Badge rgba + neutral ink and --works-primary-bg, and zero --hw-* widget tokens", () => {
+  it("defines Light and Dark themes with Works badge and primary tokens and only the shared widget green", () => {
     const tokensCss = readFlattenedCss(path.join(rootDir, "src/tokens/tokens.css"));
 
     expect(tokensCss).toContain('[data-theme="light"]');
     expect(tokensCss).toContain('[data-theme="dark"]');
-    expect(tokensCss).not.toMatch(/--hw-[a-z0-9-]+/i);
+    expect(new Set(tokensCss.match(/--hw-[a-z0-9-]+(?=:)/gi))).toEqual(new Set(["--hw-green"]));
 
     // Light + Dark Works primary button tokens (white ink + warm copper fill >= 3.4:1 in Light)
     const lightTokensCss = fs.readFileSync(path.join(rootDir, "src/tokens/tokens-light.css"), "utf8");

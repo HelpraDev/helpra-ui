@@ -35,6 +35,7 @@ html {
   background: var(--page-bg);
   color: var(--ink);
   font-family: var(--font-ui);
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -52,6 +53,11 @@ body {
   display: none;
   height: 0;
   width: 0;
+}
+
+:where(*) {
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
 }
 
 button,

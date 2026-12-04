@@ -3,8 +3,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { WindowBarTool } from "../../workspace/window/index.js";
-import { markEscapeHandled } from "../../primitives/utils/overlay-escape.js";
 import { useAnchoredOverlay } from "../../primitives/utils/use-anchored-overlay.js";
+import { useOverlayDismissal } from "../../primitives/utils/use-overlay-dismissal.js";
 
 export interface ProviderUsage {
   readonly id: string;
@@ -32,33 +32,24 @@ export function ProviderUsagePopover({ label, providers, trigger, formatPercent 
     open, anchorRef: button, popupRef: panel, align: "end", gap: 6, preferredSide: "above", portalContainer
   });
 
-  useEffect(() => {
-    const anchor = button.current;
-    const popup = panel.current;
-    const viewport = anchor?.ownerDocument.defaultView;
-    if (!open || !anchor || !popup || !viewport) return;
-    const doc = anchor.ownerDocument;
-
-    function outside(event: Event) {
-      if (event.target instanceof Node && !anchor?.contains(event.target) && !popup?.contains(event.target)) setOpen(false);
-    }
-    function escape(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
-      markEscapeHandled(event);
-      event.preventDefault();
-      event.stopImmediatePropagation();
+  useOverlayDismissal({
+    document: container?.ownerDocument ?? null,
+    contains: (target) => Boolean(button.current?.contains(target) || panel.current?.contains(target)),
+    onDismiss(reason) {
       setOpen(false);
-      anchor?.focus({ preventScroll: true });
+      if (reason === "escape") button.current?.focus({ preventScroll: true });
     }
-    doc.addEventListener("pointerdown", outside);
-    doc.addEventListener("focusin", outside);
-    viewport.addEventListener("keydown", escape, true);
-    return () => {
-      doc.removeEventListener("pointerdown", outside);
-      doc.removeEventListener("focusin", outside);
-      viewport.removeEventListener("keydown", escape, true);
-    };
-  }, [container, open]);
+  });
+  useEffect(() => {
+    if (!container) return;
+    function onFocus(event: FocusEvent) {
+      const target = event.target;
+      if (target instanceof Node && !button.current?.contains(target) && !panel.current?.contains(target)) setOpen(false);
+    }
+    const doc = container.ownerDocument;
+    doc.addEventListener("focusin", onFocus);
+    return () => doc.removeEventListener("focusin", onFocus);
+  }, [container]);
 
   return <>
     <WindowBarTool ref={button} label={label} aria-controls={container ? id : undefined} aria-expanded={open} onClick={() => setOpen(!open)}>

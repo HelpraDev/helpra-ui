@@ -1,3 +1,4 @@
+import { ChevronRight } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { HTMLAttributes, MouseEvent, ReactNode, ToggleEvent, TransitionEvent } from "react";
 import { cx } from "../utils/cx.js";
@@ -137,6 +138,7 @@ export function Details({
         className={cx("helpra-details__summary", summaryClassName)}
         onClick={toggle}
       >
+        <ChevronRight aria-hidden="true" className="helpra-details__chevron" size={14} />
         {summary}
       </summary>
       <div
